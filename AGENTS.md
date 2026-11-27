@@ -1,6 +1,6 @@
 # AGENTS.md — hướng dẫn cho coding agent (Claude Code, Cursor, Codex…) làm việc trong repo này
 
-> Ôn lại: ngày 12 · lab ngày 12. Nhóm sửa file này cho khớp bài của mình (thêm quy ước riêng, bỏ dòng không dùng).
+> Nhóm T177 · L3A · Track F. Phạm vi CP1: chọn chủ đề nội dung có căn cứ từ tập nguồn người dùng cung cấp; AI gợi ý và người dùng quyết định.
 
 ## Repo này là gì
 
@@ -40,6 +40,8 @@ Khung chỉ dùng thư viện chuẩn của Python. Thêm thư viện thì ghi v
 
 ## Quy ước của nhóm
 
-- Ngôn ngữ trả lời người dùng: __
-- Phong cách code / đặt tên: __
-- Ai duyệt thay đổi do agent tạo trước khi commit: __
+- Ngôn ngữ trả lời người dùng trong sản phẩm và tài liệu: tiếng Việt; trao đổi với người yêu cầu theo ngôn ngữ họ dùng.
+- Phong cách code / đặt tên: Python, `snake_case`, giữ hợp đồng `answer`, `call_model`, decorator trace và các file khung.
+- Người phụ trách rà thay đổi do agent tạo: Nguyễn Nam Khánh; từng thành viên kiểm phần việc mang tên mình trước khi nộp. Đây là trách nhiệm dự kiến, không phải xác nhận đã duyệt.
+- CP1 cho phép giả thuyết có nguồn sẽ kiểm; không biến kế hoạch hoặc dữ liệu mẫu thành bằng chứng thật.
+- Không kết luận tin đã xác minh hoặc xu hướng toàn mạng chỉ từ nhiều bài đăng; ghi rõ thiếu nguồn, mâu thuẫn và phạm vi dữ liệu. Không tự xuất bản nội dung.

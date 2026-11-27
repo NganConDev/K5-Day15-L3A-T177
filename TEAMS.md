@@ -7,14 +7,16 @@
 - Tên nhóm: T177
 - Lớp: L3A
 - Track: F
-- Link repo:https://github.com/NganConDev/K5-Day15-L3A-T177.git
+- Link repo: https://github.com/NganConDev/K5-Day15-L3A-T177
 
 | STT | Họ và tên              | Mã học viên | Vai trò    | Phần việc chính |
 | --- | ---------------------- | ----------- | ---------- | --------------- |
-| 1   | Nguyễn Nam Khánh       | 2A202603398 | Đội trưởng | \_\_\_\_        |
-| 2   | Nguyễn Thị Hương Giang | 2A202603538 | Thành viên | \_\_\_\_        |
-| 3   | Vũ Quốc Đạt            | 2A202603515 | Thành viên | \_\_\_\_        |
-| 3   | Chu Thân Nhất          | 2A202603649 | Thành viên | \_\_\_\_        |
+| 1   | Nguyễn Nam Khánh       | 2A202603398 | Đội trưởng | Chốt phạm vi; workflow, model và tích hợp bản chạy thử |
+| 2   | Nguyễn Thị Hương Giang | 2A202603538 | Thành viên | Phỏng vấn người dùng; bằng chứng pain và impact |
+| 3   | Vũ Quốc Đạt            | 2A202603515 | Thành viên | Tập nguồn có xuất xứ; bộ câu thử và chấm theo metric |
+| 4   | Chu Thân Nhất          | 2A202603649 | Thành viên | Thiết kế đầu ra; tài liệu, demo và mô phỏng chi phí |
+
+Phân công dự kiến tại CP1; cập nhật theo phần việc thực tế ở `spec.md` §10.
 
 **Quy tắc điền**
 

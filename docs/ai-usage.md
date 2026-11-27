@@ -6,6 +6,8 @@ README của nhóm có mục "Dùng AI vào việc gì" (2–3 dòng, bắt bu�
 
 | Việc | Công cụ AI | AI làm gì | Người kiểm/sửa gì | Ai phụ trách |
 |---|---|---|---|---|
+| Hoàn thiện hồ sơ CP1 | Codex | Rà README; chuyển khung về gốc; soạn canvas, thẻ đề F, phân công dự kiến, giả thuyết và kế hoạch kiểm; chạy kiểm có sẵn | Cần rà phạm vi, mẫu thẻ đề BTC và phân công; chưa ghi nhận đã được nhóm duyệt | Nguyễn Nam Khánh điều phối; mỗi thành viên rà phần mình |
+| Câu hỏi phỏng vấn dự kiến CP1 | Codex | Soạn câu hỏi về hành vi gần nhất trong `evidence/research-plan.md`, kèm cách ghi bằng chứng ngược | Cần rà câu dẫn dắt và hỏi người thật; chưa tạo biên bản hoặc trích dẫn | Nguyễn Thị Hương Giang |
 | Code bản chạy thử | | | | |
 | Prompt / thiết kế lời gọi mô hình | | | | |
 | Đào data (viết script đếm, gợi ý nhãn) | | | Kiểm tay __ dòng, khớp __ | |

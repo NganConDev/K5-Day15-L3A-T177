@@ -1,0 +1,11 @@
+# Giả thuyết — viết TRƯỚC khi tìm bằng chứng
+
+- Ngày giờ khởi tạo bản nháp: 27/11/2026, 17:27 (UTC+7), trong phiên hoàn thiện CP1; không phải thời điểm đã nộp CP1.
+- Người dùng chính (một vai cụ thể): người phụ trách nội dung của một fanpage hoặc báo điện tử, trực tiếp đề xuất chủ đề hằng ngày.
+- **Mình nghĩ:** người phụ trách nội dung gặp khó khi chọn chủ đề trong ngày vì phải tự theo dõi và đối chiếu nhiều nguồn, hậu quả là mất thời gian, phát hiện muộn hoặc nhầm bài đăng lại với một tín hiệu độc lập.
+- **Có thể còn cách giải thích khác:** chậm do quy trình duyệt hoặc thiếu nhân sự, chứ không do theo dõi nguồn; người dùng đã có công cụ/lịch nội dung đủ tốt; chủ đề phù hợp với độc giả quan trọng hơn tốc độ phát hiện.
+- **Mình đúng nếu thấy:** ít nhất 2 trong 3 người đúng vai, ngoài nhóm, kể được một lần cụ thể trong 30 ngày qua phải tốn công đối chiếu nguồn hoặc phát hiện chủ đề muộn và mô tả được hậu quả. Đây là ngưỡng nhóm chọn trước khi thu thập, không phải kết quả đã quan sát; mẫu nhỏ ghi số người, không suy rộng thành tỉ lệ của cả ngành.
+- **Mình phải xem lại nếu:** dưới 2 người có ví dụ cụ thể, hoặc nguyên nhân chính nằm ở khâu duyệt/nhân sự và việc tổng hợp nguồn không giúp giải quyết.
+- **Nguồn sẽ dùng:** [ ] đào data đạt ngưỡng · [x] kế hoạch phỏng vấn ≥3 người ngoài nhóm · [ ] khảo sát ≥20. Nguồn chính dự kiến: phỏng vấn người đúng vai; nguồn kiểm lại: ≥5 ví dụ bài/đường dẫn công khai do người tham gia cung cấp, có URL, thời điểm nếu có và ghi chú đăng lại. Dấu chọn chỉ phương pháp dự kiến, không xác nhận đã thu thập.
+- **Hiện trạng:** chưa có biên bản phỏng vấn, câu trả lời khảo sát hoặc tập ví dụ thực tế trong repo; chưa khẳng định pain đã được kiểm chứng.
+- **Kế hoạch trước khi thu thập:** xem [research-plan.md](research-plan.md); lưu cả bằng chứng ngược giả thuyết, không tạo dữ liệu hay trích dẫn thay người dùng.
