@@ -1,40 +1,36 @@
 # Đào data — cách đếm và kết quả
 
-> Điền ở guide bước 1.2. Ôn lại: ngày 2, ngày 6 · lab ngày 2, lab ngày 6.
-> Không đào data thì xoá file này. Script / công thức đếm để trong repo (vd `evidence/count.py` hoặc ghi công thức Sheets ngay dưới), người khác chạy lại phải ra cùng số.
-> Repo chỉ chứa số đã tổng hợp và vài dòng ví dụ — không chép lại nguyên file data.
-
 ## 1. Cách đếm — viết TRƯỚC khi chạy
 
-- Data dùng: __ (file nào, từ ngày nào đến ngày nào)
-- Đếm gì: __ · trên tập nào: __ · lọc gì: __
-- **Mẫu số là gì:** __ *(lỗi hay gặp nhất là mẫu số sai)*
-- Script / công thức: __
+- Data dùng: `data/bai_bao.csv` — 23 bài báo điện tử công khai, đăng 25–27/11/2026, nhóm gom thành 3 tập (T1 mưa lớn miền Trung, T2 Hậu Hoàng thông báo mắc ung thư, T3 ông Trump yêu cầu điều tra số liệu GDP).
+- Đếm gì: số bài **chỉ dẫn lại** một nguồn gốc chung (thuật lại cùng một phát ngôn/bài đăng, dẫn chung một bản tin, hoặc ghi "theo …/dẫn …") thay vì tự ghi nhận · trên tập: cả 23 bài · lọc gì: không lọc.
+- **Mẫu số là gì:** tổng số bài có trích đoạn trong 3 tập (23).
+- Script: `python evidence/count.py` (dùng chính các công cụ `doc_tap_bai`, `nhom_chu_de`, `kiem_dang_lai` của bản chạy thử).
 
 ## 2. Đọc trước, đếm sau
 
-Đã đọc __ dòng đầu và từ điển cột. Các *kiểu* hành vi thấy được (trước khi định nghĩa thứ cần đếm):
-- __
-- __
+Đã đọc cả 23 dòng và cột ghi chú người gom điền. Các kiểu thấy được:
+- Nhiều báo cùng thuật lại một bài đăng cá nhân hoặc một phát ngôn, không có ghi nhận riêng (T2, T3).
+- Hai báo cùng dẫn một bản tin dự báo khí tượng (T1-02, T1-03).
+- Báo tự ghi nhận tại chỗ, có chi tiết riêng (T1-04, T1-05).
+- Báo ghi rõ "dẫn" một báo khác ngay ở tên nguồn (T2-06 dẫn Tiền Phong, T2-09 dẫn Sức khỏe Cộng đồng).
 
 ## 3. Kết quả
 
 | Đếm gì | x / N | % | Ghi chú |
 |---|---|---|---|
-| | | | |
-| | | | |
+| Bài chỉ dẫn lại một nguồn gốc chung | 21/23 | 91% | chỉ T1-04, T1-05 là tự ghi nhận |
+| Chủ đề có ≥ 5 bài nhưng chỉ 1 nguồn gốc độc lập | 2/4 | — | T2 (10 bài), T3 (8 bài); mẫu nhỏ, không suy rộng |
 
-Ghi dạng "x/N (y%)". "Nhiều bạn…" không phải số.
+## 4. ≥5 ví dụ cụ thể
 
-## 4. ≥5 ví dụ cụ thể (mã dòng / mã đã ẩn danh, không đoán ai là ai)
-
-1.
-2.
-3.
-4.
-5.
+1. T2-01…T2-10: 10 báo đưa tin Hậu Hoàng mắc ung thư máu, đều thuật lại bài đăng cá nhân; VnExpress (T2-02) ghi "bước đầu nhận chẩn đoán" — không bài nào là xác nhận y khoa độc lập.
+2. T3-01…T3-08: 8 báo trong và ngoài nước đưa việc ông Trump yêu cầu điều tra số liệu GDP; VnExpress (T3-03) lưu ý ông Trump không đưa ra bằng chứng cho cáo buộc.
+3. T1-02 (Tuổi Trẻ Online) và T1-03 (Thanh Niên): cùng dự báo "có nơi trên 600mm", dẫn chung bản tin khí tượng — là dự báo, không phải lượng mưa đã đo.
+4. T2-06: tên nguồn ghi "aFamily (dẫn Tiền Phong)".
+5. T1-04 (Thanh Niên) và T1-05 (Tuổi Trẻ Online): cùng sự việc ngập ở Quảng Ngãi 25/11 nhưng mỗi báo có ghi nhận riêng — 2 nguồn độc lập.
 
 ## 5. Giới hạn của data
 
-Data cho biết người ta **làm gì**, không cho biết **vì sao**. Thiếu gì, lệch về phía nào: __
-→ Kiểm lại bằng phỏng vấn / khảo sát nào: __
+Data cho thấy **hiện tượng** (nhiều bài đăng ≠ nhiều nguồn), không cho biết người làm nội dung có thực sự mất thời gian hay chọn nhầm vì nó. 23 bài, 3 tập do nhóm chọn — lệch về tin nóng có một nguồn gốc. Cột ghi chú do người gom điền, có thể chủ quan.
+→ Kiểm lại bằng phỏng vấn ≥3 người làm nội dung thật (bộ câu hỏi ở `evidence/research-plan.md`), trước CP3.
