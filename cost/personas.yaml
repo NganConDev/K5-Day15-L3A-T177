@@ -1,52 +1,37 @@
-# Mô phỏng chi phí khi dùng thật — điền ở guide bước 4.2.
-# Ôn lại: ngày 13, ngày 1, ngày 14 · lab ngày 13, lab ngày 14.
-# Mọi số phải có nguồn (data / phỏng vấn / khảo sát / quy mô khoá có nguồn) hoặc ghi rõ "(tự ước tính)".
-# Chạy: python run.py simulate --try   (10 phiên, kiểm khung — làm trước CP3)
-#       python run.py simulate         (đủ số phiên dưới đây — bản nộp CP4)
-# Thay mọi dòng "(ví dụ)" bằng số và nguồn của nhóm; simulate nhắc nếu còn sót.
-
-sessions: 50        # số phiên mô phỏng — bản nộp ≥50
-seed: 42            # giữ cố định để chạy lại ra cùng chuỗi phiên
-
-users:              # số người dùng thật nếu đưa vào dùng — 3 kịch bản, ở quy mô thật của sản phẩm
-                    # track A: khoá học · track B–F: người dùng của sản phẩm / nhóm nhắm tới, nguồn công khai có link
-  low: 300
-  base: 700
-  high: 1000
-  source: "(ví dụ) track A — thay bằng số của nhóm. Cơ sở: lớp L3 hơn 700 học viên (README hackathon); thấp, cao: (tự ước tính)"
-
-personas:           # ≥3 kiểu người dùng; share cộng lại = 1
-  - name: dung_it
-    share: 0.5              # tỉ lệ người dùng kiểu này
-    uses_per_month: 4       # số phiên / người / tháng
-    turns_per_session: 1    # số lượt hỏi trong một phiên
-    source: "(ví dụ) phỏng vấn P1, P3 — thay bằng nguồn của nhóm"
-  - name: dung_vua
+# CP3: kịch bản thử nghiệm, không phải khảo sát quy mô thị trường.
+# Số người, tần suất, share và lượt/phiên đều là (tự ước tính).
+sessions: 50
+seed: 42
+users:
+  low: 5
+  base: 20
+  high: 50
+  source: "(tự ước tính) quy mô thử nghiệm nhỏ 5/20/50 người phụ trách nội dung, chưa có danh sách đăng ký; không dùng quy mô lớp học làm số khách hàng"
+personas:
+  - name: theo_doi_thinh_thoang
+    share: 0.5
+    uses_per_month: 8
+    turns_per_session: 1
+    source: "(tự ước tính) 2 buổi/tuần × 4 tuần; 50% người dùng thử, 1 lượt/phiên; chưa có đo hành vi đúng vai"
+  - name: chon_chu_de_hang_ngay
     share: 0.3
-    uses_per_month: 10
-    turns_per_session: 3
-    source: "(ví dụ) khảo sát n = 24, câu 3"
-  - name: dung_nhieu
+    uses_per_month: 22
+    turns_per_session: 1
+    source: "(tự ước tính) 1 buổi/ngày × 22 ngày làm việc; 30% người dùng thử, 1 lượt/phiên"
+  - name: nhieu_ca_noi_dung
     share: 0.2
-    uses_per_month: 20
-    turns_per_session: 5
-    source: "(ví dụ) data/preclass: đếm số lượt / người — cách đếm ở evidence/data-mining.md"
-# Mỗi lượt hỏi lấy ngẫu nhiên một đầu vào trong eval/benchmark.csv (type thuong và kho).
-# Persona hỏi kiểu riêng: thêm vào persona đó
-#     types: [thuong, kho, tu_choi]
-# hoặc
-#     inputs: ["câu hỏi kiểu 1", "câu hỏi kiểu 2"]
-
-prices:             # USD / 1 triệu token — chép từ further-reading/model-prices.md của repo đề. ≥2 mức model
-  - model: gemini-3.1-flash-lite
-    input: 0.25
-    output: 1.50
-    source: "(ví dụ) https://ai.google.dev/gemini-api/docs/pricing · xem 25/11/2026"
+    uses_per_month: 44
+    turns_per_session: 2
+    source: "(tự ước tính) 2 buổi/ngày × 22 ngày; 20% người dùng thử, 2 lượt độc lập/phiên, không mô phỏng lịch sử hội thoại"
+prices:
+  - model: gemini-3.5-flash-lite
+    input: 0.30
+    output: 2.50
+    source: "https://ai.google.dev/gemini-api/docs/pricing#gemini-3.5-flash-lite — đọc 28/11/2026, Standard paid, USD/1M token văn bản; output gồm thinking; đang đo model này, không dùng giá miễn phí để suy chi phí vận hành"
   - model: gemini-4-hydrogen
     input: 1.50
     output: 7.50
-    source: "(ví dụ) https://ai.google.dev/gemini-api/docs/pricing · xem 25/11/2026"
-
-usd_to_vnd:         # tuỳ chọn: điền thì bản tóm tắt in thêm tiền Việt
+    source: "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-hydrogen — đọc 28/11/2026, Standard paid, USD/1M token; chỉ kịch bản áp giá trên cùng số token, chưa chạy/so chất lượng model này"
+usd_to_vnd:
   rate:
-  source:
+  source: "Không quy đổi VND vì chưa xác minh tỷ giá; báo cáo USD. Chưa tính thuế, máy chủ, công thu thập và duyệt nguồn."

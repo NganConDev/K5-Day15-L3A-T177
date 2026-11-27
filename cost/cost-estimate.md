@@ -1,38 +1,28 @@
-# Chi phí khi dùng thật
+# Ước tính chi phí — bản CP3
 
-> Điền ở guide bước 4.2, nộp ở CP4 14:30 Thứ Bảy 28/11. Ôn lại: ngày 13, ngày 1, ngày 14 · lab ngày 13, lab ngày 14. Chấm ở rubric R6.
-> Số **không điền tay**: điền `cost/personas.yaml` → `python run.py simulate` → chép bảng trong `cost/simulate-N-summary.md` vào đây.
-> Lúc build dùng gói miễn phí vẫn tính theo **giá gói trả phí** — đây là chi phí cho lúc đưa vào dùng thật.
+## 1. Persona, quy mô và nguồn
 
-## 1. Đầu vào
+Cấu hình ở [personas.yaml](personas.yaml). Quy mô thử 5/20/50 người, tỉ lệ persona 50%/30%/20%, tần suất 8/22/44 phiên/tháng và số lượt 1/1/2 là **tự ước tính**, chưa phải hành vi đo được của người trực tiếp chọn tin. Không lấy số người của lớp học hoặc số sản phẩm nội dung trong P1–P3 làm số khách hàng.
 
-- **Persona** (`cost/personas.yaml`): ≥3 kiểu — tỉ lệ, số phiên / người / tháng, số lượt hỏi / phiên. Nguồn: __
-- **Số người dùng thật** 3 kịch bản: thấp __ · cơ sở __ · cao __. Nguồn: __
-- **Giá** ≥2 mức model (từ `further-reading/model-prices.md` của repo đề, có link + ngày xem): __ · __
-- **Tỉ lệ đạt** dùng để tính: __/__ (__%) — lượt `run-__` (lượt 2)
-- Đo token trên model __, tính giá model __ và __
+Giá Standard trả tiền được đọc từ [bảng chính thức Gemini](https://ai.google.dev/gemini-api/docs/pricing) ngày 28/11/2026: Flash-Lite 3.5 vào $0,30/ra $2,50 và Hydrogen 4 vào $1,50/ra $7,50 trên 1 triệu token, output gồm token suy luận. Không dùng miễn phí để suy ra chi phí vận hành bằng 0. Chưa tính thuế, hạ tầng, thu thập dữ liệu và thời gian duyệt.
 
-## 2. Kết quả mô phỏng
+## 2. Lượt đã đo
 
-Lượt mô phỏng: `cost/simulate-__.csv` · run ID __ · __ phiên · seed __
+Đã chạy 10 phiên, seed 42, 0 lỗi, bằng `gemini-3.5-flash-lite`; chi tiết từng phiên và bảng khung sinh ở [cp3-smoke.md](cp3-smoke.md). Trace/CSV `simulate-try` giữ cục bộ theo quy định của khung; đây chưa phải lượt ≥50 phiên CP4.
 
-*(dán bảng từ `cost/simulate-N-summary.md`)*
+Tỉ lệ task thành công dùng tính là 29/30 từ run-2, **do Codex chấm dự thảo, chưa duyệt người**. Token đo thật từ API; tỉ lệ đạt và chi phí/task cần rà lại sau khi có người duyệt.
 
-| Model | Chi phí / phiên | Chi phí / task thành công | / tháng — thấp | / tháng — cơ sở | / tháng — cao | / người / tháng (cơ sở) |
-|---|---|---|---|---|---|---|
-| | | | | | | |
-| | | | | | | |
+## 3. Kết quả dự thảo
 
-Chi phí / task thành công = chi phí trung bình mỗi phiên ÷ tỉ lệ đạt — **không coi như đạt 100%**.
+| Mô hình áp giá | Chi phí/phiên | Chi phí/task thành công | Tháng thấp (5) | Cơ sở (20) | Cao (50) |
+|---|---:|---:|---:|---:|---:|
+| Flash-Lite 3.5, model thực đo | khoảng $0,0011 | khoảng $0,0011 | $0,1032 | $0,4128 | $1,03 |
+| Hydrogen 4, chỉ áp giá lên cùng token | khoảng $0,0046 | khoảng $0,0048 | $0,4470 | $1,79 | $4,47 |
 
-## 3. So với impact
+Không dùng dòng Hydrogen làm bằng chứng tốc độ/chất lượng hoặc hóa đơn thực của model đó. Tokenizer, suy luận và output của model khác có thể làm chi phí thật khác mô phỏng.
 
-- Impact / người / tháng (`spec.md` §2): __
-- Chi phí / người / tháng (cơ sở, model __): __
-- **Kết luận một dòng — đáng làm không:** __
+## 4. Đáng làm không và phần tiếp theo
 
-## 4. *(Muốn sâu hơn, không bắt buộc)*
+Chi phí token trong kịch bản nhỏ thấp, nhưng chưa thể kết luận lợi ích lớn hơn chi phí tổng vì thời gian tiết kiệm và nhu cầu đúng vai chưa đo. Giả định công sức 20 phút/phiên trong spec §2 và mục tiêu giảm 5 phút đều là tự ước tính, không phải kết quả thử người dùng.
 
-- Bảng độ nhạy: model rẻ hơn · cache · cắt ngữ cảnh · giới hạn bước — mỗi cần gạt đổi chi phí bao nhiêu
-- Chi phí ngoài model: hosting, lưu trữ, giờ công người duyệt
-- Quy mô nào thì bài toán còn đáng làm
+10 phiên chưa có mẫu persona nhiều ca, nên khung dùng trung bình chung cho phần đó; chưa đại diện workload. CP4 cần chạy ≥50 phiên và rà độ phủ persona, duyệt điểm đánh giá, đo thêm thời gian thật, rồi mới chốt chi phí/task và quy mô áp dụng. Chưa quy đổi VND khi chưa kiểm tỷ giá.

@@ -73,28 +73,30 @@ def _call_gemini(system: str, user: str) -> dict:
         raise RuntimeError("Thiếu API_KEY trong .env")
 
     model = urllib.parse.quote(MODEL_NAME, safe="")
-    query = urllib.parse.urlencode({"key": API_KEY})
-    url = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent?%s" % (model, query)
+    url = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % model
     body = {
         "systemInstruction": {"parts": [{"text": system}]},
         "contents": [{"role": "user", "parts": [{"text": user}]}],
-        "generationConfig": {"temperature": 0.2},
+        "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json", "maxOutputTokens": 2048},
     }
-    data = _post_json(url, body)
+    data = _post_json(url, body, {"x-goog-api-key": API_KEY})
     candidates = data.get("candidates") or []
     if not candidates:
         feedback = data.get("promptFeedback") or {}
         raise RuntimeError("Gemini không trả candidate (promptFeedback=%s)" % feedback)
     parts = ((candidates[0].get("content") or {}).get("parts") or [])
-    text = "".join(str(part.get("text", "")) for part in parts if isinstance(part, dict)).strip()
+    text = "".join(str(part.get("text", "")) for part in parts
+                   if isinstance(part, dict) and not part.get("thought")).strip()
     if not text:
         raise RuntimeError("Gemini trả candidate nhưng không có text")
     usage = data.get("usageMetadata") or {}
+    if "promptTokenCount" not in usage or "candidatesTokenCount" not in usage:
+        raise RuntimeError("Gemini thiếu token usage; không ước lượng token")
     return {
         "text": text,
         "model": MODEL_NAME,
         "tokens_in": int(usage.get("promptTokenCount", 0) or 0),
-        "tokens_out": int(usage.get("candidatesTokenCount", 0) or 0),
+        "tokens_out": int(usage["candidatesTokenCount"]) + int(usage.get("thoughtsTokenCount", 0) or 0),
     }
 
 

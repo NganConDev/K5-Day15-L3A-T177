@@ -111,6 +111,9 @@ def doc_tap_bai(text: str) -> dict:
     """doc_tap_bai · input: yêu cầu của người dùng (str, có mã tập, vd "T1") ·
     output: {"tap", "bai": [bài đọc được], "bo_qua": [{"ma_bai", "ly_do"}], "co_tap": bool} ·
     không tác động ra ngoài (chỉ đọc data/)."""
+    taps = set(m.upper() for m in RE_TAP.findall(text or ""))
+    if len(taps) > 1:
+        return {"tap": None, "bai": [], "bo_qua": [], "co_tap": False, "tap_mo_ho": sorted(taps)}
     m = RE_TAP.search(text or "")
     if not m:
         return {"tap": None, "bai": [], "bo_qua": [], "co_tap": False}

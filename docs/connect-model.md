@@ -4,6 +4,20 @@
 
 Mục tiêu: `call_model()` trong `codebase/ai.py` gọi model thật và trả về câu trả lời kèm **số token** đo được. Prompt và luồng là phần nhóm tự viết trong `codebase/agent.py`. File này chỉ lo phần kết nối.
 
+## Cấu hình đang dùng của T177 tại CP3
+
+Repo đã có nhánh Gemini REST, không cần cài SDK hoặc chép đè `ai.py`. Tạo `.env` từ mẫu nếu chưa có, điền cục bộ:
+
+```dotenv
+MODEL_PROVIDER=gemini
+MODEL_NAME=gemini-3.5-flash-lite
+API_KEY=<key của nhóm>
+```
+
+Không commit `.env`. Code gửi key bằng header, đọc token vào từ `promptTokenCount`, token ra từ `candidatesTokenCount + thoughtsTokenCount` nếu có; thiếu usage thì báo lỗi. Model chọn thứ tự nhóm và giải thích JSON, các nhãn nguồn do luật giữ.
+
+Thử `python3 run.py eval --try 1`; sau đó `python3 run.py eval --wait 4`. Nhịp này đã chạy được với giới hạn 15 request/phút quan sát trong lượt 1; quota có thể khác theo tài khoản. Token được định nghĩa tại [API reference](https://ai.google.dev/api/generate-content#UsageMetadata). Phần hướng dẫn chung cho các provider bên dưới là tài liệu khung.
+
 Ba ví dụ dưới đây (OpenAI, Claude, Ollama) **đã chạy với key thật ngày 25/11/2026**: chép vào là chạy.
 
 ## 1. Điền `.env`
