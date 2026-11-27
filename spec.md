@@ -148,7 +148,7 @@ flowchart LR
 
 | Thời điểm | Đổi gì | Vì sao (trỏ về câu thử / lỗi / bằng chứng nào) |
 |---|---|---|
-|  |  |  |
+| 27/11/2026 19:32 (UTC+7) | Chép nguyên chuẩn đạt ở §7 và 5 metric hiện có sang `eval/README.md` §3; quy đổi ≥80% của 13 câu thành ít nhất 11 câu, 100% của 4 câu từ chối thành 4/4, lỗi gắn nhãn một nguồn thành 0. | Mục chuẩn đạt trong hồ sơ đánh giá còn để trống; đồng bộ tài liệu để dùng khi nộp và chấm. Giữ nguyên §7, metric, expected và pass_criterion; chưa ghi kết quả chạy. |
 
 **Sau CP4 (đến 23:59 Thứ Bảy 28/11)** (sửa theo góp ý — không sửa chuẩn "đạt", câu thử, số bằng chứng, kết quả các lượt đã chạy)
 

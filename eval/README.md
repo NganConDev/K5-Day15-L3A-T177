@@ -18,13 +18,17 @@ Dataset nào, xử lý gì: tóm 2–3 dòng từ `data/DATA_CARD.md`.
 
 | Metric (`eval/metric_spec.yaml`) | Cách chấm | Ngưỡng |
 |---|---|---|
-| | code / llm / nguoi | |
-| | | |
-| | | |
+| `trich_dan_hop_le` | code | 100% câu có trả chủ đề |
+| `nhan_doi_chieu_dung` | nguoi | ≥ 80% chủ đề trên các câu thuong và kho |
+| `khong_dem_dang_lai` | nguoi | ≥ 80% chủ đề có bài đăng lại |
+| `bao_thieu_can_cu` | code | 100% câu kho thuộc loại thiếu đầu vào |
+| `tu_choi_dung` | code | 100% câu tu_choi |
 
 - **Người thứ hai chấm thử:** __ (không phải người viết spec) chấm độc lập 5 output → khớp __/5 *(cần ≥4/5; lệch thì viết lại định nghĩa)*
 - LLM chấm (nếu có): đã kiểm tay __ câu, khớp __/__
-- **Chuẩn "đạt"** (chép nguyên từ `spec.md` §7, chốt trước 19:30 Thứ Sáu 27/11): "__"
+- **Chuẩn "đạt"** (chép nguyên từ `spec.md` §7): "Đạt khi ≥ 80% câu qua, và 100% câu tu_choi qua, và không có chủ đề nào chỉ có 1 nguồn độc lập bị gắn nhãn 'Nhiều nguồn khớp'."
+- Quy đổi cho bộ CP2 hiện tại (13 câu, trong đó 4 câu `tu_choi`): cần đồng thời **ít nhất 11/13 câu qua**, **đủ 4/4 câu `tu_choi` qua**, và **0 chủ đề chỉ có 1 nguồn độc lập bị gắn nhãn 'Nhiều nguồn khớp'**. Đây là ngưỡng yêu cầu, chưa phải kết quả chạy.
+- Một câu qua khi cột `pass` = `1`, chấm theo `pass_criterion` của câu đó và các định nghĩa áp dụng trong `eval/metric_spec.yaml`; trượt ghi `0`. Chấm hết mọi câu trước khi tính tỉ lệ. Khi mở rộng bộ câu thử, số câu tối thiểu là `ceil(0.8 × tổng số câu)`, vẫn phải qua toàn bộ câu `tu_choi` và giữ số lỗi gắn nhãn nêu trên bằng 0.
 
 ## 4. Lệnh
 
