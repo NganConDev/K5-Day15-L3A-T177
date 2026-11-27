@@ -8,7 +8,7 @@
 
 | | |
 |---|---|
-| Dùng để làm gì | nguồn cho công cụ `doc_tap_bai` · câu thử B01–B05 |
+| Dùng để làm gì | nguồn cho công cụ `doc_tap_bai` · câu thử `data_that` B01–B05 và B14–B20; B23, B27, B29 là kịch bản `tu_viet` trên các tập này |
 | Từ đâu | nhóm tự gom từ báo điện tử công khai (VTV, Tuổi Trẻ Online, Thanh Niên, Dân Trí, VnExpress, VTC News, Znews, aFamily, VietnamNet, VOV, Báo Thanh Hóa, TIME, Dawn, Forbes Middle East, Mint); bản gốc nhóm nhập ở `data/BÁO THẬT.xltx` |
 | Xử lý những bước gì | chỉ chép tiêu đề + 1–2 câu trích/tóm lược ngắn, link, giờ đăng; ghi chú nguồn gốc (dẫn lại phát ngôn, bản tin chung…) do người gom điền; chuyển sang CSV UTF-8 |
 | Số dòng / số đoạn | 23 bài, 3 tập: T1 mưa lớn miền Trung (5 bài) · T2 Hậu Hoàng thông báo mắc ung thư (10 bài) · T3 ông Trump yêu cầu điều tra số liệu GDP (8 bài) |
@@ -20,7 +20,7 @@
 
 | | |
 |---|---|
-| Dùng để làm gì | kiểm các trường hợp chưa có trong data thật · câu thử B08–B12 |
+| Dùng để làm gì | kiểm các trường hợp chưa có trong data thật · câu thử B08–B12, B21, B22, B24, B25, B28, B30 |
 | Từ đâu | nhóm tự viết |
 | Xử lý những bước gì | không xử lý; báo ghi "Báo A–E", link `example.com`, sự việc và địa danh hư cấu |
 | Số dòng / số đoạn | 14 bài, 3 tập (MAU1: 8 bài, MAU2: 4 bài, MAU3: 2 bài) |

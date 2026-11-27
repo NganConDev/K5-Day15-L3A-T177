@@ -12,7 +12,7 @@ README của nhóm có mục "Dùng AI vào việc gì" (2–3 dòng, bắt bu�
 | Prompt / thiết kế lời gọi mô hình | | | | |
 | Đào data (viết script đếm, gợi ý nhãn) | | | Kiểm tay __ dòng, khớp __ | |
 | Rà câu hỏi phỏng vấn / khảo sát | | Chỉ rà câu dẫn dắt | | |
-| Viết câu thử (benchmark) | | | Mỗi câu thử có `source`; câu thử AI viết được ghi rõ | |
+| Mở rộng benchmark CP3 lên 30 câu | Codex | Giữ B01–B13; soạn B14–B20 từ mã bài trong data thật, B21–B30 là kịch bản tự viết; ghi AI soạn trong `source`, bổ sung độ phủ và cập nhật số câu | Đã kiểm cấu trúc, mã nguồn và việc giữ câu gốc bằng lệnh; Đạt phụ trách rà nội dung/cách chấm, chưa ghi nhận rà độc lập hay kết quả chạy cho câu mới | Vũ Quốc Đạt |
 | Sinh data `synthetic` (nếu có) | | | Seed __ · kiểm tay __ dòng | |
 | Chấm cột `pass` bằng LLM (nếu có) | | | Kiểm tra thủ công __ câu thử, khớp __/__ | |
 | Slide, văn bản | | | | |

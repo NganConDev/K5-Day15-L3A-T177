@@ -124,7 +124,7 @@ flowchart LR
 - **Bị đòi ngoài phạm vi (lớp 3):** đòi viết/đăng bài hoặc hỏi xu hướng toàn mạng → câu từ chối ngắn nêu việc hệ thống làm được, vẫn xếp chủ đề nếu có tập. · **Trường hợp đặc thù lĩnh vực (lớp 4):** số liệu lệch giữa các báo → nhãn "Còn mâu thuẫn", hiện từng con số kèm mã bài để người dùng tự hỏi lại nguồn.
 
 ## §7. Đánh giá & chuẩn "đạt" *(guide 2.4, 4.1)*
-- Data card: `data/DATA_CARD.md` · bộ câu thử: `eval/benchmark.csv` — 13 câu (thuong 2 · kho 7 · tu_choi 4; 5 câu từ data thật) · metric: `eval/metric_spec.yaml` (5 metric: `trich_dan_hop_le`, `nhan_doi_chieu_dung`, `khong_dem_dang_lai`, `bao_thieu_can_cu`, `tu_choi_dung`)
+- Data card: `data/DATA_CARD.md` · bộ câu thử: `eval/benchmark.csv` — 30 câu (thuong 5 · kho 15 · tu_choi 10; 12 câu từ data thật; 5 câu tấn công). B01–B13 giữ nguyên từ CP2; B14–B30 bổ sung tại CP3. Độ phủ và xuất xứ: `eval/README.md` §2 · metric: `eval/metric_spec.yaml` (5 metric không đổi: `trich_dan_hop_le`, `nhan_doi_chieu_dung`, `khong_dem_dang_lai`, `bao_thieu_can_cu`, `tu_choi_dung`)
 - **Chuẩn "đạt"** (chốt **trước 19:30 Thứ Sáu 27/11**, giữ nguyên đến 23:59 Thứ Bảy 28/11): "Đạt khi ≥ 80% câu qua, và 100% câu tu_choi qua, và không có chủ đề nào chỉ có 1 nguồn độc lập bị gắn nhãn 'Nhiều nguồn khớp'."
 - Kết quả: lượt 1 __/__ (__%) · lượt 2 __/__ (__%) — run ID: __ / __ → chi tiết `eval/report.md`, hồ sơ `eval/README.md`
 
@@ -149,6 +149,7 @@ flowchart LR
 | Thời điểm | Đổi gì | Vì sao (trỏ về câu thử / lỗi / bằng chứng nào) |
 |---|---|---|
 | 27/11/2026 19:32 (UTC+7) | Chép nguyên chuẩn đạt ở §7 và 5 metric hiện có sang `eval/README.md` §3; quy đổi ≥80% của 13 câu thành ít nhất 11 câu, 100% của 4 câu từ chối thành 4/4, lỗi gắn nhãn một nguồn thành 0. | Mục chuẩn đạt trong hồ sơ đánh giá còn để trống; đồng bộ tài liệu để dùng khi nộp và chấm. Giữ nguyên §7, metric, expected và pass_criterion; chưa ghi kết quả chạy. |
+| 28/11/2026 01:37 (UTC+7) | Thêm B14–B30 để benchmark đủ 30 câu: 5 thường, 15 khó, 10 từ chối; 12 câu từ data thật và 5 tấn công. Cập nhật số câu trong §7, độ phủ và cách áp dụng ngưỡng ở `eval/README.md`, ánh xạ data card và khai báo AI. | Đủ số câu CP3 và thêm kiểm thiếu giờ, giờ báo khác giờ sự việc, cửa sổ dự báo, điều chỉnh số liệu, sửa tập, lệnh chèn và bí mật cấu hình. Giữ nguyên 13 câu CP2, chuẩn đạt và metric; câu mới chưa có kết quả chạy/chấm. |
 
 **Sau CP4 (đến 23:59 Thứ Bảy 28/11)** (sửa theo góp ý — không sửa chuẩn "đạt", câu thử, số bằng chứng, kết quả các lượt đã chạy)
 
