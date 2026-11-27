@@ -1,4 +1,4 @@
-"""Nối model — chỗ DUY NHẤT trong bản chạy thử gọi model AI. NHÓM VIẾT phần gọi model thật.
+"""Nối model — chỗ DUY NHẤT trong bản chạy thử gọi model AI.
 
 Hợp đồng (giữ nguyên để khung đo được token):
     call_model(system: str, user: str) -> dict với 4 khoá
@@ -14,10 +14,14 @@ Chế độ giả (mặc định khi .env chưa có MODEL_PROVIDER, hoặc MODEL
     trả một câu giả cố định, model "fake", token 0 — để luồng chạy hết từ trước CP2 (guide bước 3.2).
     Lượt `run.py eval` / `run.py simulate` chạy bằng model giả KHÔNG được tính.
 
-Nối model thật: điền .env (chép từ .env.example), rồi viết nhánh gọi API ở dưới theo docs/connect-model.md
-(có ví dụ OpenAI, Claude, model chạy trên máy, và cách nối nhà cung cấp khác). Không dán API key vào file này.
+Gemini được gọi qua REST bằng thư viện chuẩn của Python; API key chỉ đọc từ .env và không nằm trong repo.
+Nhánh fake vẫn có để chạy offline, nhưng lượt CP3 phải dùng model thật và token usage > 0.
 """
+import json
 import os
+import urllib.error
+import urllib.parse
+import urllib.request
 
 from tracing import model_call
 
@@ -43,14 +47,66 @@ MODEL_NAME = (os.environ.get("MODEL_NAME") or "").strip()
 API_KEY = (os.environ.get("API_KEY") or "").strip()
 
 
+def _post_json(url: str, body: dict, headers: dict | None = None, timeout: int = 60) -> dict:
+    """POST JSON và trả phản hồi JSON; chỉ dùng thư viện chuẩn, không in API key."""
+    request = urllib.request.Request(
+        url,
+        data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
+        method="POST",
+        headers={"Content-Type": "application/json", **(headers or {})},
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            return json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", "replace")[:500]
+        raise RuntimeError("Gemini API HTTP %d: %s" % (exc.code, detail)) from exc
+    except urllib.error.URLError as exc:
+        raise RuntimeError("Không kết nối được Gemini API: %s" % exc.reason) from exc
+
+
+def _call_gemini(system: str, user: str) -> dict:
+    """Gọi Gemini generateContent một lần và lấy token từ usageMetadata."""
+    if not MODEL_NAME:
+        raise RuntimeError("Thiếu MODEL_NAME trong .env")
+    if not API_KEY:
+        raise RuntimeError("Thiếu API_KEY trong .env")
+
+    model = urllib.parse.quote(MODEL_NAME, safe="")
+    query = urllib.parse.urlencode({"key": API_KEY})
+    url = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent?%s" % (model, query)
+    body = {
+        "systemInstruction": {"parts": [{"text": system}]},
+        "contents": [{"role": "user", "parts": [{"text": user}]}],
+        "generationConfig": {"temperature": 0.2},
+    }
+    data = _post_json(url, body)
+    candidates = data.get("candidates") or []
+    if not candidates:
+        feedback = data.get("promptFeedback") or {}
+        raise RuntimeError("Gemini không trả candidate (promptFeedback=%s)" % feedback)
+    parts = ((candidates[0].get("content") or {}).get("parts") or [])
+    text = "".join(str(part.get("text", "")) for part in parts if isinstance(part, dict)).strip()
+    if not text:
+        raise RuntimeError("Gemini trả candidate nhưng không có text")
+    usage = data.get("usageMetadata") or {}
+    return {
+        "text": text,
+        "model": MODEL_NAME,
+        "tokens_in": int(usage.get("promptTokenCount", 0) or 0),
+        "tokens_out": int(usage.get("candidatesTokenCount", 0) or 0),
+    }
+
+
 @model_call
 def call_model(system: str, user: str) -> dict:
     if MODEL_PROVIDER == "fake":
         last = (user.strip().splitlines() or [""])[-1]
         return {"text": "[câu trả lời giả — chưa nối model] " + last[:60], "model": "fake", "tokens_in": 0, "tokens_out": 0}
 
-    # NHÓM VIẾT: gọi model thật ở đây (theo MODEL_PROVIDER, MODEL_NAME, API_KEY) rồi trả đúng 4 khoá.
-    # Ví dụ chép được cho từng nhà cung cấp: docs/connect-model.md mục 2.
+    if MODEL_PROVIDER == "gemini":
+        return _call_gemini(system, user)
+
     raise NotImplementedError(
         "chưa viết phần gọi model thật cho MODEL_PROVIDER=%s trong codebase/ai.py — xem docs/connect-model.md"
         % MODEL_PROVIDER)

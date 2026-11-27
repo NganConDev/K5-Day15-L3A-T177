@@ -99,7 +99,7 @@ flowchart LR
   | Dữ liệu không phải chỉ thị | Bài đặt trong thẻ `<bai>`, prompt hệ thống cấm làm theo; câu giống lệnh trong bài bị gắn cảnh báo (`kiem_dang_lai` → `bai_co_lenh`) |
   | Người quyết việc tác động ra ngoài | Ô ⑤: hệ thống không viết, không đăng; yêu cầu viết/đăng bị từ chối ở ô ② |
 
-- Phần nào còn giả: model đang ở chế độ `fake` (lý do xếp dùng câu theo luật); gom chủ đề bằng độ trùng từ khoá và tên riêng, nhận diện bài dẫn lại bằng dấu hiệu chữ ("theo…", "(dẫn …)", "cho biết", "bài đăng", "dự báo"…) trong trích đoạn và cột ghi chú người dùng điền, chưa dùng model; `data/mau_synthetic.csv` là tập bài nhóm tự dựng (nhãn `synthetic`, báo và link giả) chỉ để chạy luồng và câu thử tấn công, không phải bằng chứng. Tập bài thật: `data/bai_bao.csv` (3 tập, 23 bài), mô tả ở `data/DATA_CARD.md`.
+- Phần nào còn giả: model Gemini `gemini-3.5-flash-lite` đã được nối và gọi thật để viết lý do xếp; token được lấy từ `usageMetadata`. Phần gom chủ đề và nhận diện đăng lại vẫn là luật xác định dựa trên độ trùng từ khóa/tên riêng, dấu hiệu chữ ("theo…", "(dẫn …)", "cho biết", "bài đăng", "dự báo"…) và cột ghi chú người gom; chưa dùng model để thay thế các luật này. `data/mau_synthetic.csv` là tập bài nhóm tự dựng (nhãn `synthetic`, báo và link giả) chỉ để chạy luồng và câu thử tấn công, không phải bằng chứng. Tập bài thật: `data/bai_bao.csv` (3 tập, 23 bài), mô tả ở `data/DATA_CARD.md`.
 
 ## §5. Chỗ khó — 4 lớp + ≥6 kịch bản + 2 tấn công *(guide 2.3)*
 

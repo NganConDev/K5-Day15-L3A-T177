@@ -17,7 +17,7 @@
 - [TEAMS.md](TEAMS.md): 4 thành viên, mã học viên, vai trò và phần việc dự kiến.
 - [Giả thuyết trước khi thu thập](evidence/hypothesis.md) và [kế hoạch kiểm](evidence/research-plan.md): phỏng vấn ≥3 người ngoài nhóm, kiểm lại bằng ví dụ có nguồn; chưa có kết quả thực địa.
 - `spec.md` §0–§2 ghi giả định và kế hoạch đo ban đầu; tiếp tục hoàn thiện thiết kế và metric tại CP2.
-- **Trạng thái bản chạy thử:** code vẫn là workflow ví dụ của khung, dùng model `fake` và công cụ giả; chưa triển khai xếp chủ đề của nhóm. Canvas mô tả giải pháp dự kiến.
+- **Trạng thái bản chạy thử:** workflow xếp chủ đề của nhóm đã triển khai trong `codebase/`; model Gemini được nối cục bộ qua `.env` (file này bị ignore, không commit). Lượt `eval --try` ngày 28/11/2026 đã trả token thật; bộ kết quả chính thức chưa chạy.
 - **Trước khi nộp link:** kiểm repo Public bằng cửa sổ ẩn danh, xác nhận đã mời thành viên qua Settings → Collaborators, đẩy bản CP1 lên GitHub rồi nộp URL theo kênh BTC. Chưa xác minh được quyền truy cập công khai; chưa có xác nhận lời mời hoặc biên nhận nộp bài trong repo.
 
 ---
@@ -97,17 +97,17 @@ Nhóm dùng stack khác (Node, Streamlit, notebook…): sửa hàm `run_app()` t
 
 | Thành phần | Thật / Giả | Ghi chú |
 |---|---|---|
-| Lời gọi AI ở quyết định trung tâm | **Giả tại CP1**; thật bắt buộc từ CP3 | Model hiện tại: `fake`; model thật chưa chọn |
-| Công cụ và workflow của nhóm | **Chưa triển khai** | Code còn dùng công cụ và workflow ví dụ của khung |
-| Bằng chứng pain | **Chưa thu thập** | Canvas ghi giả thuyết và nguồn sẽ kiểm |
+| Lời gọi AI ở quyết định trung tâm | **Thật tại CP3** | Gemini `gemini-3.5-flash-lite`; token lấy từ `usageMetadata`; key chỉ ở `.env` cục bộ |
+| Công cụ và workflow của nhóm | **Đã triển khai** | `doc_tap_bai` → `nhom_chu_de` → `kiem_dang_lai` → model viết lý do; người dùng vẫn quyết định |
+| Bằng chứng pain | **Đã có đào data** | 21/23 bài báo dẫn lại một nguồn gốc chung; phỏng vấn thật chưa tính |
 
 ## Dùng AI vào việc gì
 
 2–3 dòng (bắt buộc): nhóm dùng công cụ AI nào để làm gì, người kiểm lại phần nào. Chi tiết: [docs/ai-usage.md](docs/ai-usage.md). Coding agent đọc [AGENTS.md](AGENTS.md).
 
-Nhóm dùng Codex để rà yêu cầu CP1, chuẩn hóa canvas, đề xuất phân công, viết giả thuyết và kế hoạch phỏng vấn, sắp xếp repo và kiểm bằng lệnh có sẵn.
+Nhóm dùng Codex để rà yêu cầu CP1/CP3, chuẩn hóa canvas, đề xuất phân công, viết giả thuyết và kế hoạch phỏng vấn, sắp xếp repo và kiểm bằng lệnh có sẵn.
 Nguyễn Nam Khánh phụ trách rà lại phạm vi và phân công với nhóm trước khi nộp; thành viên tự kiểm phần việc mang tên mình. Bằng chứng, trích dẫn và kết quả đo chỉ được bổ sung từ nguồn thực tế.
-Đợt hoàn thiện CP1 này chưa nối model thật hoặc dùng AI tạo kết quả phỏng vấn. Chi tiết: [docs/ai-usage.md](docs/ai-usage.md).
+Model Gemini được dùng để viết lý do xếp chủ đề trong workflow; nhóm không dùng AI tạo kết quả phỏng vấn, trích dẫn hoặc số liệu. Chi tiết: [docs/ai-usage.md](docs/ai-usage.md).
 
 ## File mẫu — điền ở bước nào
 
