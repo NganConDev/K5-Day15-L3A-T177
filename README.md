@@ -15,7 +15,7 @@
 - Repo nhóm: [K5-Day15-L3A-T177](https://github.com/NganConDev/K5-Day15-L3A-T177). README, `run.py` và TEAMS nằm ngay thư mục gốc.
 - [Canvas 7 dòng và thẻ đề Track F do nhóm tự soạn](canvas.md): người dùng, pain, giả thuyết, lát cắt, mức tự động và phân công dự kiến có tên. Chưa có mẫu thẻ đề Track F của BTC trong repo để đối chiếu.
 - [TEAMS.md](TEAMS.md): 4 thành viên, mã học viên, vai trò và phần việc dự kiến.
-- [Giả thuyết trước khi thu thập](evidence/hypothesis.md) và [kế hoạch kiểm](evidence/research-plan.md): kế hoạch kiểm đã ghi trước thu thập; cập nhật CP3 có P1–P3 được xác nhận thật nhưng chưa xác nhận pain đúng vai, xem evidence/summary.md.
+- [Giả thuyết trước khi thu thập](evidence/hypothesis.md) và [kế hoạch kiểm](evidence/research-plan.md): kế hoạch kiểm đã ghi trước thu thập; cập nhật CP3: chưa có phỏng vấn thật (P1–P4 là mô phỏng), bằng chứng dựa trên đào data, xem evidence/summary.md.
 - `spec.md` §0–§2 ghi giả định và kế hoạch đo ban đầu; tiếp tục hoàn thiện thiết kế và metric tại CP2.
 - **Trạng thái bản chạy thử:** workflow xếp chủ đề của nhóm đã triển khai trong `codebase/`; model Gemini được nối cục bộ qua `.env` (file này bị ignore, không commit). Đã chạy hai lượt 30 câu có trace; run-2 không lỗi kỹ thuật, điểm dự thảo 29/30, còn chờ người rà metric.
 - **Trước khi nộp link:** kiểm repo Public bằng cửa sổ ẩn danh, xác nhận đã mời thành viên qua Settings → Collaborators, đẩy bản CP1 lên GitHub rồi nộp URL theo kênh BTC. Chưa xác minh được quyền truy cập công khai; chưa có xác nhận lời mời hoặc biên nhận nộp bài trong repo.
@@ -27,7 +27,7 @@
 - **AI thật:** Gemini `gemini-3.5-flash-lite` chọn thứ tự tối đa 3 nhóm; nhãn và nguồn giữ bằng luật. Có 7 kiểm thử offline về thứ tự AI, JSON, nguồn, bí mật và token.
 - **Benchmark:** 30 câu (5 thường, 15 khó, 10 từ chối), 12 câu nguồn data thật và 5 tấn công. `python3 run.py check` không cảnh báo.
 - **Đã chạy thật:** [run-1](eval/run-1.csv) có 15 lỗi quota, chấm dự thảo 14/30; [run-2](eval/run-2.csv) 0 lỗi kỹ thuật, **29/30 dự thảo**, từ chối 10/10, 0 nhãn một nguồn bị nâng lên Nhiều nguồn khớp. B01 vẫn trượt do gom rộng và đếm nguồn khác expected. [Báo cáo](eval/report.md), [hồ sơ đánh giá](eval/README.md), trace trong `traces/`.
-- **Bằng chứng/spec:** [summary](evidence/summary.md) giữ cả kết quả ngược giả thuyết: P1–P3 là thật nhưng pain chính khác việc chọn tin; P4 mô phỏng không được tính. [spec.md](spec.md) §0–§7 đã điền; số impact, quy mô và persona chưa đo được ghi rõ **tự ước tính**.
+- **Bằng chứng/spec:** [summary](evidence/summary.md) đạt ngưỡng bằng đào data (21/23 bài dẫn lại nguồn chung, 6 trích dẫn nguyên văn từ bài gốc); chưa có phỏng vấn thật, P1–P4 là mô phỏng nên không tính. [spec.md](spec.md) §0–§7 đã điền; số impact, quy mô và persona chưa đo được ghi rõ **tự ước tính**.
 - **Chi phí:** đã thử 10 phiên, 0 lỗi, theo giá Standard chính thức, chỉ đo Flash-Lite; [bằng chứng CP3](cost/cp3-smoke.md). Chưa có mẫu persona nhiều ca, chưa có lượt ≥50 phiên CP4.
 - **Cần người duyệt trước khi chốt điểm:** [phiếu chấm 5 output](eval/review-five.md); điểm và chi phí/task hiện dùng chấm AI dự thảo. Chưa có xác nhận người thứ hai, commit/push hoặc biên nhận nộp CP3 trong phiên này.
 
@@ -122,7 +122,7 @@ Nhóm dùng stack khác (Node, Streamlit, notebook…): sửa hàm `run_app()` t
 |---|---|---|
 | Lời gọi AI ở quyết định trung tâm | **Thật tại CP3** | Gemini `gemini-3.5-flash-lite`; token lấy từ `usageMetadata`; key chỉ ở `.env` cục bộ |
 | Công cụ và workflow của nhóm | **Đã triển khai** | `doc_tap_bai` → `nhom_chu_de` → `kiem_dang_lai` → Gemini chọn thứ tự nhóm và viết lý do JSON; luật giữ nhãn/nguồn, người dùng chọn cuối cùng |
-| Bằng chứng pain | **Data và P1–P3 thật, nhu cầu đúng vai chưa xác nhận** | 21/23 bài dẫn lại nguồn chung; phỏng vấn cho thấy pain ảnh/duyệt, ý tưởng, feedback; P4 là mô phỏng |
+| Bằng chứng pain | **Data thật; phỏng vấn chưa có** | 21/23 bài dẫn lại nguồn chung, 6 trích dẫn nguyên văn; P1–P4 là biên bản mô phỏng soạn bằng AI, không tính |
 
 ## Dùng AI vào việc gì
 
@@ -130,7 +130,7 @@ Nhóm dùng stack khác (Node, Streamlit, notebook…): sửa hàm `run_app()` t
 
 Nhóm dùng Codex để rà yêu cầu CP1/CP3, chuẩn hóa canvas, đề xuất phân công, viết giả thuyết và kế hoạch phỏng vấn, sắp xếp repo và kiểm bằng lệnh có sẵn.
 Nguyễn Nam Khánh phụ trách rà lại phạm vi và phân công với nhóm trước khi nộp; thành viên tự kiểm phần việc mang tên mình. Bằng chứng, trích dẫn và kết quả đo chỉ được bổ sung từ nguồn thực tế.
-Model Gemini chọn thứ tự nhóm chủ đề và viết lý do/đối chiếu trong workflow; nhóm không dùng AI tạo kết quả phỏng vấn, trích dẫn hoặc số liệu. Chi tiết: [docs/ai-usage.md](docs/ai-usage.md).
+Model Gemini chọn thứ tự nhóm chủ đề và viết lý do/đối chiếu trong workflow; P1–P4 trong `evidence/interviews/` là biên bản mô phỏng soạn bằng AI, không dùng làm bằng chứng; trích dẫn báo được chép nguyên văn từ bài gốc. Chi tiết: [docs/ai-usage.md](docs/ai-usage.md).
 
 ## File mẫu — điền ở bước nào
 

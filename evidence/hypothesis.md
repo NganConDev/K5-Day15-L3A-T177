@@ -12,4 +12,4 @@
 
 ## Cập nhật CP3 — không sửa giả thuyết ban đầu
 
-Ngày 28/11/2026, người dùng xác nhận P1–P3 là phỏng vấn thật; P4 vẫn mô phỏng. Data ghi nhận 21/23 bài dẫn lại nguồn chung. P1–P3 cho thấy pain ở ảnh/duyệt, ý tưởng và feedback, chưa ghi nhận điều kiện 2/3 người đúng vai kể ví dụ phát hiện tin muộn hoặc nhầm nguồn. Vì vậy giả thuyết chưa được xác nhận; không đổi ngưỡng để khớp kết quả. Xem [summary.md](summary.md) để tách kết quả thực địa, data và phần còn tự ước tính.
+Cập nhật 28/11/2026: chưa có phỏng vấn người dùng thật — P1–P4 là biên bản mô phỏng soạn bằng AI, không tính. Data ghi nhận 21/23 bài dẫn lại nguồn chung. Điều kiện 2/3 người đúng vai chưa kiểm được, vì vậy giả thuyết chưa được xác nhận; không đổi ngưỡng để khớp kết quả. Xem [summary.md](summary.md) để tách kết quả thực địa, data và phần còn tự ước tính.

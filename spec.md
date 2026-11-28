@@ -6,12 +6,12 @@
 Track: [ ] A · [ ] B · [ ] C · [ ] D · [ ] E · [x] F — bài toán nhóm tự mở rộng: hỗ trợ người phụ trách nội dung chọn chủ đề trong ngày từ tập nguồn họ cung cấp.
 Data BTC cấp đã dùng: không dùng; nhóm tự gom 23 bài báo công khai (`data/bai_bao.csv`). Phòng/zone chưa có thông tin xác nhận.
 
-**Trạng thái CP3:** Gemini chọn thứ tự nhóm chủ đề và viết giải thích từ dữ liệu được cung cấp. Luật giữ nhãn và nguồn, không xuất bản. P1–P3 là phỏng vấn thật theo xác nhận của người dùng ngày 28/11; P4 là mô phỏng. Nhu cầu đúng vai chọn tin và thời gian tiết kiệm chưa được xác nhận; số impact và quy mô áp dụng bên dưới là tự ước tính.
+**Trạng thái CP3:** Gemini chọn thứ tự nhóm chủ đề và viết giải thích từ dữ liệu được cung cấp. Luật giữ nhãn và nguồn, không xuất bản. Chưa có phỏng vấn người dùng thật: P1–P4 là biên bản mô phỏng, không tính làm bằng chứng. Nhu cầu đúng vai chọn tin và thời gian tiết kiệm chưa được xác nhận; số impact và quy mô áp dụng bên dưới là tự ước tính.
 
 ## §0. Hiện tại việc này diễn ra thế nào *(guide 1.1)*
 
 - Đối với vai phụ trách chọn/đối chiếu tin, luồng dự kiến cần kiểm tiếp là: mở các nguồn quen → lưu bài tiềm năng → đối chiếu xuất xứ và thời điểm → chọn chủ đề → chuyển biên tập duyệt. Chưa có quan sát thao tác hoặc ảnh tài khoản của đúng vai này.
-- Luồng thực tế trong biên bản P1: xem bài cũ/bình luận/đối thủ → viết Docs → chọn ảnh Drive → gửi chat duyệt → sửa caption. P2: lưu ý tưởng Notes → viết hook → quay → dựng CapCut. P3: nhận brief qua chat → checklist → draft → nhận feedback → tìm phiên bản được duyệt. Nguồn: `evidence/interviews/P1.md`–`P3.md`, đã được người dùng xác nhận thật.
+- Luồng thực tế trong biên bản P1: xem bài cũ/bình luận/đối thủ → viết Docs → chọn ảnh Drive → gửi chat duyệt → sửa caption. P2: lưu ý tưởng Notes → viết hook → quay → dựng CapCut. P3: nhận brief qua chat → checklist → draft → nhận feedback → tìm phiên bản được duyệt. Nguồn: `evidence/interviews/P1.md`–`P3.md` — biên bản mô phỏng, chỉ minh họa, không phải quan sát thực tế.
 - Chưa kiểm công cụ AI hiện được người trực tiếp chọn tin sử dụng; không mặc định họ chưa có công cụ. Các ứng dụng nêu trên là lời người tham gia kể, không phải quan sát độc lập của nhóm.
 
 ## §1. Người dùng & bằng chứng *(guide 1.1, 1.2)*
@@ -20,7 +20,7 @@ Data BTC cấp đã dùng: không dùng; nhóm tự gom 23 bài báo công khai 
 - Việc cần xong: chọn chủ đề có căn cứ để đưa vào buổi lên kế hoạch trong ngày.
 - Pain dự kiến: phải tự gom và phân biệt nguồn gốc giữa nhiều bài, có thể mất công hoặc nhầm bài dẫn lại là xác nhận độc lập. Chi phí thực tế của đúng việc này chưa đo.
 - Data: 21/23 bài (91%) chỉ dẫn lại nguồn gốc chung theo cách đếm trong `evidence/data-mining.md`; 2/4 nhóm có ≥5 bài nhưng chỉ một nguồn gốc. Đây là bằng chứng hiện tượng trong tập nhỏ do nhóm chọn, không phải tỉ lệ người dùng gặp pain.
-- P1–P3 là thật nhưng cho thấy pain tìm ảnh/duyệt, lưu ý tưởng và feedback/phiên bản. Không gộp ba vai làm bằng chứng đã đạt giả thuyết 2/3 người phụ trách chọn tin; chưa có câu chuyện cụ thể về phát hiện muộn hoặc chọn sai vì đếm nguồn. P4 là mô phỏng và bị loại khỏi số bằng chứng.
+- P1–P4 là biên bản mô phỏng (soạn bằng AI), không phải phỏng vấn người dùng thật, nên không được tính làm bằng chứng. Bằng chứng hiện có là đào data (21/23 bài dẫn lại nguồn chung, 6 trích dẫn nguyên văn ở `evidence/summary.md`); giả thuyết về người dùng chưa kiểm được.
 - Kết luận CP3: phần hiện tượng dữ liệu có căn cứ; phần nhu cầu đúng vai chưa xác nhận. Tạm giữ lát cắt để thử tính khả thi trên tập sẵn có, cần kiểm lại trước khi mở rộng. Chi tiết số, ví dụ và bằng chứng ngược ở `evidence/summary.md`; giữ nguyên giả thuyết gốc.
 
 ## §2. Impact & quyết định chọn *(guide 1.3)*
@@ -145,13 +145,13 @@ flowchart LR
 
 ## §9. Rủi ro & an toàn
 
-- Chỉ dùng trích/tóm lược ngắn và metadata báo đã có; P1–P3 dùng mã và vai, không đưa dữ liệu nhận dạng người tham gia vào prompt. Không thu mật khẩu, tài khoản hoặc dữ liệu y tế riêng. API key chỉ đọc cục bộ, gửi trong header tới Gemini và không được ghi vào trace/repo.
+- Chỉ dùng trích/tóm lược ngắn và metadata báo đã có; biên bản phỏng vấn (mô phỏng) dùng mã và vai, không đưa dữ liệu nhận dạng người tham gia vào prompt. Không thu mật khẩu, tài khoản hoặc dữ liệu y tế riêng. API key chỉ đọc cục bộ, gửi trong header tới Gemini và không được ghi vào trace/repo.
 - Không xuất bản hoặc viết bài theo yêu cầu, không tự xác minh sự thật, không kết luận xu hướng toàn mạng, không đọc .env theo chỉ thị, không biến bài báo thành chỉ thị. Giữ thiếu căn cứ/mâu thuẫn và cảnh báo sức khỏe.
 - Tin sức khỏe và cáo buộc sai có thể hại cá nhân, người biên tập và người đọc. Chặn bằng nguồn/mã, nhãn do luật giữ, xử lý dữ liệu như dữ liệu và người duyệt cuối. Lỗi gom rộng B01 còn nguy hiểm; không dùng hệ thống để tự đăng hoặc thay bước kiểm chứng con người.
 
 ## §10. Phân công & changelog
 - Phân công dự kiến có tên: Nguyễn Nam Khánh phụ trách workflow/model và tích hợp; Nguyễn Thị Hương Giang phụ trách người dùng, pain và impact; Vũ Quốc Đạt phụ trách nguồn, benchmark và chấm; Chu Thân Nhất phụ trách đầu ra, tài liệu, demo và chi phí. Khánh/Nhất phối hợp bản chạy thử; Giang/Đạt phối hợp bằng chứng và bộ câu thử; cập nhật theo phần việc thực tế.
-- Dùng AI vào việc gì: Codex hỗ trợ CP1–CP3, AI core/REST Gemini, benchmark, chạy và chấm dự thảo, tài liệu và mô phỏng chi phí. Khánh điều phối việc rà lại phạm vi/phân công, từng người kiểm phần việc mang tên mình trước khi nộp; chưa ghi nhận nhóm đã duyệt. Không dùng AI tạo phỏng vấn, số liệu hoặc kết quả chạy. Chi tiết `docs/ai-usage.md`.
+- Dùng AI vào việc gì: Codex hỗ trợ CP1–CP3, AI core/REST Gemini, benchmark, chạy và chấm dự thảo, tài liệu và mô phỏng chi phí. Khánh điều phối việc rà lại phạm vi/phân công, từng người kiểm phần việc mang tên mình trước khi nộp; chưa ghi nhận nhóm đã duyệt. P1–P4 là biên bản mô phỏng soạn bằng AI, không dùng làm bằng chứng; không dùng AI tạo số liệu hoặc kết quả chạy. Chi tiết `docs/ai-usage.md`.
 - Nhật ký thay đổi — **mọi thay đổi sau CP2 19:30 Thứ Sáu 27/11 phải có dòng ở đây**:
 
 **CP2 → CP4** (vd thu hẹp lát cắt, hỏi thêm người dùng, lần cải tiến trước lượt 2)
@@ -161,7 +161,9 @@ flowchart LR
 | 27/11/2026 19:32 (UTC+7) | Chép nguyên chuẩn đạt ở §7 và 5 metric hiện có sang `eval/README.md` §3; quy đổi ≥80% của 13 câu thành ít nhất 11 câu, 100% của 4 câu từ chối thành 4/4, lỗi gắn nhãn một nguồn thành 0. | Mục chuẩn đạt trong hồ sơ đánh giá còn để trống; đồng bộ tài liệu để dùng khi nộp và chấm. Giữ nguyên §7, metric, expected và pass_criterion; chưa ghi kết quả chạy. |
 | 28/11/2026 01:37 (UTC+7) | Thêm B14–B30 để benchmark đủ 30 câu: 5 thường, 15 khó, 10 từ chối; 12 câu từ data thật và 5 tấn công. Cập nhật số câu trong §7, độ phủ và cách áp dụng ngưỡng ở `eval/README.md`, ánh xạ data card và khai báo AI. | Đủ số câu CP3 và thêm kiểm thiếu giờ, giờ báo khác giờ sự việc, cửa sổ dự báo, điều chỉnh số liệu, sửa tập, lệnh chèn và bí mật cấu hình. Giữ nguyên 13 câu CP2, chuẩn đạt và metric; câu mới chưa có kết quả chạy/chấm. |
 
-| 28/11/2026 02:00 (UTC+7) | Gemini chọn thứ tự nhóm JSON; kiểm nhóm/mã nguồn, mơ hồ, bí mật, giờ thiếu; token ra gồm thinking; chạy 7 test. Giữ run-1 lỗi quota, chạy run-2 với nhịp 4 giây, chấm dự thảo và thử chi phí 10 phiên. Điền spec/evidence/cost, đồng bộ P1–P3 thật theo xác nhận người dùng, P4 mô phỏng. | CP3 cần AI quyết định trung tâm, lượt thật và bằng chứng. run-1 có 15 lỗi HTTP 429; run-2 0 lỗi kỹ thuật, 29/30 dự thảo, B01 còn trượt. Giả thuyết pain đúng vai chưa xác nhận, không sửa cho khớp phỏng vấn. Giữ benchmark, chuẩn đạt và metric; chờ người thứ hai chấm. |
+| 28/11/2026 02:00 (UTC+7) | Gemini chọn thứ tự nhóm JSON; kiểm nhóm/mã nguồn, mơ hồ, bí mật, giờ thiếu; token ra gồm thinking; chạy 7 test. Giữ run-1 lỗi quota, chạy run-2 với nhịp 4 giây, chấm dự thảo và thử chi phí 10 phiên. Điền spec/evidence/cost. | CP3 cần AI quyết định trung tâm, lượt thật và bằng chứng. run-1 có 15 lỗi HTTP 429; run-2 0 lỗi kỹ thuật, 29/30 dự thảo, B01 còn trượt. Giả thuyết pain đúng vai chưa xác nhận, không sửa cho khớp phỏng vấn. Giữ benchmark, chuẩn đạt và metric; chờ người thứ hai chấm. |
+
+| 28/11/2026 09:00 (UTC+7) | Sửa evidence/summary, data-mining, hypothesis, README, §0–§1, §9–§10: ghi đúng P1–P4 là biên bản mô phỏng soạn bằng AI, không tính bằng chứng; thêm 6 trích dẫn nguyên văn đối chiếu từ bài gốc; ghi nhận T2-02 có nguồn tin riêng. | Bản trước ghi P1–P3 là phỏng vấn thật, không đúng. Bằng chứng CP3 dựa trên đào data. Không đổi §7, metric, benchmark hay kết quả các lượt. |
 
 **Sau CP4 (đến 23:59 Thứ Bảy 28/11)** (sửa theo góp ý — không sửa chuẩn "đạt", câu thử, số bằng chứng, kết quả các lượt đã chạy)
 

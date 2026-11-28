@@ -30,6 +30,19 @@
 4. T2-06: tên nguồn ghi "aFamily (dẫn Tiền Phong)".
 5. T1-04 (Thanh Niên) và T1-05 (Tuổi Trẻ Online): cùng sự việc ngập ở Quảng Ngãi 25/11 nhưng mỗi báo có ghi nhận riêng — 2 nguồn độc lập.
 
+## 4b. Trích nguyên văn từ bài gốc (đối chiếu 28/11/2026)
+
+| Mã | Báo | Câu nguyên văn |
+|---|---|---|
+| T3-03 | VnExpress | “Lãnh đạo Mỹ không đưa ra căn cứ hay bằng chứng cho những cáo buộc này.” |
+| T3-04 | Báo Thanh Hóa | “Tuy nhiên, ông không đưa ra bằng chứng chứng minh cáo buộc này.” |
+| T2-01 | Dân Trí | “Tối 26/11, YouTuber, ca sĩ Hậu Hoàng thông báo cô mắc bệnh ung thư máu.” |
+| T2-02 | VnExpress | “Theo nguồn tin của VnExpress, YouTuber Hậu Hoàng nhập viện Huyết học - Truyền máu Trung ương (Hà Nội) hôm 24/11.” |
+| T1-02 | Tuổi Trẻ Online | “Trung tâm Dự báo khí tượng thủy văn quốc gia phát đi bản tin cảnh báo về đợt mưa lớn diện rộng” |
+| T1-04 | Thanh Niên | “Một số đoạn ngập sâu, phương tiện di chuyển chậm, có xe bị chết máy khi cố vượt qua vùng nước ngập.” |
+
+Phát hiện khi đối chiếu: T2-02 có nguồn tin riêng của VnExpress, khác các bài T2 còn lại chỉ thuật lại thông báo cá nhân. Giữ nguyên số đếm 21/23 theo cách đếm đã ghi trước; nếu tính T2-02 là nguồn riêng thì là 20/23 (87%).
+
 ## 5. Giới hạn của data
 
 Data cho thấy **hiện tượng** (nhiều bài đăng ≠ nhiều nguồn), không cho biết người làm nội dung có thực sự mất thời gian hay chọn nhầm vì nó. 23 bài, 3 tập do nhóm chọn — lệch về tin nóng có một nguồn gốc. Cột ghi chú do người gom điền, có thể chủ quan.
