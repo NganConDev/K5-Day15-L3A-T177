@@ -10,9 +10,9 @@ Giá Standard trả tiền được đọc từ [bảng chính thức Gemini](ht
 
 Đã chạy 10 phiên, seed 42, 0 lỗi, bằng `gemini-3.5-flash-lite`; chi tiết từng phiên và bảng khung sinh ở [cp3-smoke.md](cp3-smoke.md). Trace/CSV `simulate-try` giữ cục bộ theo quy định của khung; đây chưa phải lượt ≥50 phiên CP4.
 
-Tỉ lệ task thành công dùng tính là 29/30 từ run-2, **do Codex chấm dự thảo, chưa duyệt người**. Token đo thật từ API; tỉ lệ đạt và chi phí/task cần rà lại sau khi có người duyệt.
+Tỉ lệ task thành công dùng tính là 29/30 từ run-2, **điểm nhóm ghi nhận, phiếu của Đạt khớp 5/5 mẫu với Codex hỗ trợ đối chiếu**. Token đo thật từ API; tỉ lệ đạt và chi phí/task cần rà lại sau khi có người duyệt.
 
-## 3. Kết quả dự thảo
+## 3. Kết quả
 
 | Mô hình áp giá | Chi phí/phiên | Chi phí/task thành công | Tháng thấp (5) | Cơ sở (20) | Cao (50) |
 |---|---:|---:|---:|---:|---:|

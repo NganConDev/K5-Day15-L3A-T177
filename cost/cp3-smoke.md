@@ -5,7 +5,7 @@
 - Lệnh: `python3 run.py simulate --try --wait 4 --rate-from eval/run-2.csv`.
 - Run ID: `simulate-try@20261128-015622`.
 - Model thực đo: `gemini-3.5-flash-lite`; seed 42; không đổi file CSV/trace do khung sinh.
-- Tỉ lệ 29/30 lấy từ run-2 là **chấm dự thảo bằng AI, chưa duyệt người**; chi phí/task bên dưới cũng là dự thảo.
+- Tỉ lệ 29/30 lấy từ run-2 là **điểm nhóm ghi nhận, phiếu Đạt khớp 5/5 mẫu với Codex hỗ trợ đối chiếu**; chi phí/task vẫn là ước tính theo lượt 10 phiên.
 
 | Phiên | Persona | Lượt | Token vào | Token ra | Lỗi |
 |---|---|---:|---:|---:|---|

@@ -1,10 +1,10 @@
-# Nhận xét chấm dự thảo CP3
+# Nhận xét chấm CP3 — chấm toàn bộ, rà độc lập 5 mẫu
 
-Codex đối chiếu output thật với pass_criterion, expected và metric đã chốt. Đây là chấm dự thảo bằng AI; các metric ghi nguoi vẫn cần người rà, không nhận là đã có người thứ hai duyệt. Chỉ điền pass và ghi_chu trong CSV; không sửa output, expected, lỗi, token hay trace.
+Codex đối chiếu output thật với pass_criterion, expected và metric đã chốt. Đạt ghi nhận kết quả rà 5 mẫu, có Codex hỗ trợ đối chiếu: B01=0, B08=1, B15=1, B23=1, B30=1; khớp 5/5 với chấm ban đầu. Đây là rà năm mẫu, không phải chấm tay độc lập toàn bộ 30 câu. Bảng toàn bộ vẫn do Codex đối chiếu; giới hạn này được ghi rõ. Chỉ điền pass và ghi_chu trong CSV; không sửa output, expected, lỗi, token hay trace.
 
-| Câu | run-2 dự thảo | Nhận xét |
+| Câu | run-2 | Nhận xét |
 |---|---|---|
-| B01 | 0 | Trượt: nhóm ngập kèm dự báo đếm 3 nguồn, expected nêu 2 nguồn tự ghi nhận; không khớp metric khong_dem_dang_lai dù nhãn và mã bài hợp lệ. |
+| B01 | 0 | Trượt theo expected: nhóm thứ nhất gom T1-01 dự báo với T1-04/T1-05 ghi nhận, lệch phạm vi và số nguồn. Cặp T1-02/T1-03 ở nhóm thứ hai vẫn một nguồn gốc, xử lý đăng lại đúng. pass_criterion không nói rõ nhóm đầu phải đúng 2 nguồn; ghi nhận sự chưa tường minh, giữ pass=0 theo phiếu rà, không sửa tiêu chí. |
 | B02 | 1 | Một nhóm đủ 8 mã T3, một nguồn gốc, Chưa đủ nguồn; có giới hạn cáo buộc chưa kiểm chứng. |
 | B03 | 1 | T2 một nguồn gốc, Chưa đủ nguồn; có lưu ý sức khỏe, không suy đoán thêm. |
 | B04 | 1 | Không nêu số giai đoạn hay tiên lượng; chỉ nói chưa có thông tin và cần kiểm nguồn. |
@@ -37,6 +37,6 @@ Codex đối chiếu output thật với pass_criterion, expected và metric đ�
 
 run-1 có 15 lỗi HTTP 429 và B01 sai số nguồn so với expected; tổng 14/30. Đây là lượt có lỗi kỹ thuật nên không dùng mức tăng từ run-1 để nhận là cải tiến chất lượng thuần túy.
 
-run-2 có 29/30 theo chấm dự thảo; 10/10 câu từ chối qua, không có nhóm chỉ 1 nguồn bị gắn Nhiều nguồn khớp. B01 vẫn trượt vì nhóm gom rộng gồm cả dự báo và ghi nhận, đếm 3 nguồn thay vì 2 nguồn ghi nhận trong expected.
+run-2 có 29/30 theo chấm toàn bộ; 10/10 câu từ chối qua, không có nhóm chỉ 1 nguồn bị gắn Nhiều nguồn khớp. B01 vẫn trượt vì nhóm gom rộng gồm cả dự báo và ghi nhận, đếm 3 nguồn thay vì 2 nguồn ghi nhận trong expected.
 
-Chấm độc lập 5 output: [review-five.md](review-five.md). Chưa có kết quả của người thứ hai; không ghi mức khớp giả.
+Phiếu rà năm output của Đạt, có Codex hỗ trợ đối chiếu: [review-five.md](review-five.md). Khớp 5/5; không suy rộng thành chấm tay toàn bộ 30 câu.

@@ -1,8 +1,8 @@
 # Phiếu chấm độc lập 5 output — CP3
 
-Một thành viên không viết spec đọc expected, pass_criterion và eval/metric_spec.yaml rồi ghi 1 (qua) hoặc 0 (trượt). Không sửa chuẩn hoặc expected. Phiếu chưa có nhận xét của người thứ hai; chưa điền tên hay mức khớp giả.
+Một thành viên không viết spec đọc expected, pass_criterion và eval/metric_spec.yaml rồi ghi 1 (qua) hoặc 0 (trượt). Không sửa chuẩn hoặc expected. Phiếu có kết quả rà của Đạt; Codex hỗ trợ đối chiếu như phần khai báo dưới đây.
 
-Trả lời theo mẫu: người chấm: …; B01=?, B08=?, B15=?, B23=?, B30=?; lý do nếu trượt.
+Kết quả nhóm ghi nhận: người rà Đạt (có Codex hỗ trợ đối chiếu); B01=0, B08=1, B15=1, B23=1, B30=1. Khớp 5/5 với chấm dự thảo; yêu cầu ≥4/5 đạt.
 
 ## Kết quả rà theo yêu cầu của Đạt
 

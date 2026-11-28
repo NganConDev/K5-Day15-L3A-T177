@@ -35,4 +35,4 @@ Chưa có file đề Track F của BTC trong repo; thẻ dưới đây là bản
 
 ## Cập nhật CP3
 
-Đã có 30 câu thử và hai lượt chạy thật; run-2 không lỗi kỹ thuật, chấm dự thảo 29/30, còn chờ duyệt người. B01 trượt do gom dự báo với ghi nhận. Thử chi phí 10 phiên đã chạy, chưa thay lượt ≥50 phiên CP4. Chuẩn đạt và metric CP2 giữ nguyên; xem `eval/report.md`, `cost/cp3-smoke.md` và `spec.md` §10.
+Đã có 30 câu thử và hai lượt chạy thật; run-2 không lỗi kỹ thuật, điểm nhóm ghi nhận 29/30, phiếu Đạt khớp 5/5 mẫu với Codex hỗ trợ đối chiếu. B01 trượt do gom dự báo với ghi nhận. Thử chi phí 10 phiên đã chạy, chưa thay lượt ≥50 phiên CP4. Chuẩn đạt và metric CP2 giữ nguyên; xem `eval/report.md`, `cost/cp3-smoke.md` và `spec.md` §10.
