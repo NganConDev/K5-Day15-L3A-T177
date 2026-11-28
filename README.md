@@ -28,7 +28,7 @@
 - **Benchmark:** 30 câu (5 thường, 15 khó, 10 từ chối), 12 câu nguồn data thật và 5 tấn công. `python3 run.py check` không cảnh báo.
 - **Đã chạy thật:** [run-1](eval/run-1.csv) có 15 lỗi quota, chấm 14/30 do lỗi quota; [run-2](eval/run-2.csv) 0 lỗi kỹ thuật, **29/30 (96,7%) theo điểm nhóm ghi nhận**, từ chối 10/10, 0 nhãn một nguồn bị nâng lên Nhiều nguồn khớp. B01 vẫn trượt do gom rộng và đếm nguồn khác expected. [Báo cáo](eval/report.md), [hồ sơ đánh giá](eval/README.md), trace trong `traces/`.
 - **Bằng chứng/spec:** [summary](evidence/summary.md) đạt ngưỡng bằng đào data (21/23 bài dẫn lại nguồn chung, 6 trích dẫn nguyên văn từ bài gốc); P1–P3 là phỏng vấn thật; P4 là mô phỏng và không tính. [spec.md](spec.md) §0–§7 đã điền; số impact, quy mô và persona chưa đo được ghi rõ **tự ước tính**.
-- **Chi phí:** đã thử 10 phiên, 0 lỗi, theo giá Standard chính thức, chỉ đo Flash-Lite; [bằng chứng CP3](cost/cp3-smoke.md). Chưa có mẫu persona nhiều ca, chưa có lượt ≥50 phiên CP4.
+- **Chi phí:** đã thử 10 phiên, 0 lỗi, theo giá Standard chính thức, chỉ đo Flash-Lite; [bằng chứng CP3](cost/cp3-smoke.md). Ở mốc CP3 chưa có mẫu persona nhiều ca; lượt 50 phiên CP4 hiện đã có, xem phần chi phí bên dưới.
 - **Hồ sơ CP3 đã hoàn thiện cục bộ:** phiếu của Đạt có Codex hỗ trợ đối chiếu khớp 5/5 mẫu; cách chấm toàn bộ được ghi trong hồ sơ đánh giá. Đây là kết quả nhóm, chưa phải xác nhận chấm của BTC. Bản cập nhật này chưa commit/push hoặc nộp link; PDF slide, video dự phòng và mô phỏng ≥50 phiên thuộc CP4.
 - **Thông tin để nộp:** [docs/cp3-submission.md](docs/cp3-submission.md) có model, điểm, run ID, giới hạn và đường dẫn bằng chứng.
 
@@ -45,6 +45,24 @@ python3 run.py simulate --try --wait 4 --rate-from eval/run-N.csv
 ```
 
 `.env` chỉ ở máy, không commit. Bản chạy thử CLI: `python3 run.py`, nhập mã tập T1/T2/T3 hoặc MAU1–MAU3. Các lệnh API cần mạng và quota Gemini; mỗi lần chạy eval/simulate sẽ phát sinh lời gọi thật. Chuẩn CP2 và metric giữ nguyên; không sửa expected cho khớp output.
+
+## Sửa B01 và đánh giá lại cho CP4 — 28/11/2026
+
+Đã tách dự báo khỏi ghi nhận trước khi gom bài theo tên riêng/từ khóa. [run-6](eval/run-6.csv) cùng bộ 30 câu, cùng model/prompt đạt **30/30 (100%) theo chấm Codex**, đủ **10/10 câu từ chối**, **0 lỗi kỹ thuật**; B01 **0 → 1**, không câu giảm điểm so với run-2. Lượt mới chưa có người rà; phiếu Đạt ở CP3 chỉ áp dụng run-2.
+
+Có 17 test offline qua. Retry quá tải HTTP503 và JSON sai cú pháp đều có giới hạn và giữ trace; run-6 không cần dùng retry. run-3/run-4/run-5 có lỗi trung gian được giữ nguyên. [Báo cáo](eval/report.md), [chấm từng câu](eval/grade-notes-run-6.md), [B01 trước/sau](eval/b01-fix.md), [trace](traces/run-6.jsonl).
+
+Kết quả chỉ trên bộ hiện tại. Sau sửa B01 đã chạy đủ 50 phiên chi phí với run-6, xem phần dưới. PDF slide và video dự phòng CP4 chưa thực hiện trong đợt mô phỏng này; dữ liệu 10 phiên CP3 được giữ riêng.
+
+## Mô phỏng chi phí CP4 — 50 phiên
+
+Đã chạy **50 phiên / 58 lượt hỏi**, seed 42, đủ ba persona **26/16/8 phiên**, **0 lỗi phiên cuối cùng**. Trace giữ 5 lần HTTP503 đã phục hồi. Token API đo được: **115.550 vào / 6.981 ra**, 9 lượt dừng trước khi gọi model.
+
+Áp giá Standard Flash-Lite 3.5: cả 50 phiên **$0.0521175**, bình quân **$0.00104235/phiên**. Chi phí/task quy đổi từ **run-6 30/30 do Codex chấm**, chưa có người rà lượt mới; không nhận là tỷ lệ thành công thực tế 100%. Với quy mô **tự ước tính** 5/20/50 người, chi phí token tháng khoảng **$0.1289 / $0.5156 / $1.2891**.
+
+Kết quả gốc: [CSV 50 phiên](cost/simulate-1.csv), [summary](cost/simulate-1-summary.md), [trace](traces/simulate-1.jsonl). [Báo cáo chi phí](cost/cost-estimate.md) ghi nguồn giá, cách tính, lỗi phục hồi và giới hạn. Dòng Hydrogen trong summary chỉ áp giá trên token đo từ Flash-Lite, chưa chạy model thứ hai.
+
+Lệnh: `python3 run.py simulate --wait 4 --rate-from eval/run-6.csv`. Phần mô phỏng 50 phiên đã có; PDF slide, video dự phòng và nộp bản cập nhật vẫn chưa thực hiện trong đợt này.
 
 ## Nhóm làm gì, khung làm gì
 

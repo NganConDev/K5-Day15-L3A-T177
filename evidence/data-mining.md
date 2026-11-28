@@ -47,3 +47,9 @@ Phát hiện khi đối chiếu: T2-02 có nguồn tin riêng của VnExpress, k
 
 Data cho thấy **hiện tượng** (nhiều bài đăng ≠ nhiều nguồn), không cho biết người làm nội dung có thực sự mất thời gian hay chọn nhầm vì nó. 23 bài, 3 tập do nhóm chọn — lệch về tin nóng có một nguồn gốc. Cột ghi chú do người gom điền, có thể chủ quan.
 → Kiểm lại bằng phỏng vấn ≥3 người làm nội dung thật (bộ câu hỏi ở `evidence/research-plan.md`), trước CP3.
+
+## 6. Đếm lại sau sửa bộ gom ở CP4 (28/11/2026)
+
+Bản CP3 ở mục 3 giữ nguyên kết quả lịch sử 2/4 nhóm. Sau sửa B01, `python3 evidence/count.py` vẫn cho **21/23 bài dẫn lại (91%)**, nhưng tạo **5 nhóm**: T1-01 riêng, T1-02/T1-03 cùng dự báo dài hạn, T1-04/T1-05 cùng ghi nhận ngập, một nhóm T2 và một nhóm T3. Vì vậy chỉ số theo nhóm hiện là **2/5 nhóm** có ≥5 bài và một nguồn gốc.
+
+Đây là thay đổi mẫu số do cách gom trong code, không phải thu thập thêm dữ liệu hoặc sửa cột ghi chú để khớp output. Giới hạn nguồn riêng T2-02 ở mục 4b vẫn giữ nguyên.

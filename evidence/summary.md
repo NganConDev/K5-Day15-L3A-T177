@@ -12,7 +12,7 @@ P1–P3 được giữ nguyên nội dung biên bản; không thêm người, c�
 
 ## 2. Số chính
 
-- Dữ liệu: **21/23 bài (91%)** chỉ dẫn lại một nguồn gốc chung theo cách đếm trong `data-mining.md`; **2/4 nhóm chủ đề** có ≥5 bài nhưng chỉ một nguồn gốc. Mẫu nhóm tự chọn, không đại diện toàn thị trường.
+- Dữ liệu: **21/23 bài (91%)** chỉ dẫn lại một nguồn gốc chung theo cách đếm trong `data-mining.md`; **2/4 nhóm chủ đề ở CP3** có ≥5 bài nhưng chỉ một nguồn gốc; khi sửa bộ gom ở CP4, mẫu số thành **5 nhóm**, nên là **2/5**. Tổng bài dẫn lại không đổi; lịch sử và cách đếm ở `data-mining.md` §6. Mẫu nhóm tự chọn, không đại diện toàn thị trường.
 - P1: quản lý fanpage kể việc tìm ảnh và chờ duyệt; khoảng **20 bài/tháng**, khoảng **75 phút** cho lần gần nhất, gồm cả chuẩn bị bài và chờ duyệt.
 - P2: creator TikTok kể việc quản lý ý tưởng và sửa hook; **12 video/tháng**, khoảng **150 phút** cho video gần nhất, gồm quay và dựng.
 - P3: creator freelance kể việc theo dõi feedback và phiên bản; khoảng **8 brief/tháng, 24 bài ngắn**, khoảng **180 phút/brief**, chưa tính thời gian chờ feedback.

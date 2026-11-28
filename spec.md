@@ -19,7 +19,7 @@ Data BTC cấp đã dùng: không dùng; nhóm tự gom 23 bài báo công khai 
 - Người dùng chính: người phụ trách nội dung của fanpage hoặc báo điện tử, trực tiếp đề xuất và đối chiếu chủ đề hằng ngày.
 - Việc cần xong: chọn chủ đề có căn cứ để đưa vào buổi lên kế hoạch trong ngày.
 - Pain dự kiến: phải tự gom và phân biệt nguồn gốc giữa nhiều bài, có thể mất công hoặc nhầm bài dẫn lại là xác nhận độc lập. Chi phí thực tế của đúng việc này chưa đo.
-- Data: 21/23 bài (91%) chỉ dẫn lại nguồn gốc chung theo cách đếm trong `evidence/data-mining.md`; 2/4 nhóm có ≥5 bài nhưng chỉ một nguồn gốc. Đây là bằng chứng hiện tượng trong tập nhỏ do nhóm chọn, không phải tỉ lệ người dùng gặp pain.
+- Data: 21/23 bài (91%) chỉ dẫn lại nguồn gốc chung theo cách đếm trong `evidence/data-mining.md`; 2/4 nhóm theo bộ gom CP3 có ≥5 bài nhưng chỉ một nguồn gốc; sau khi tách dự báo ở CP4 là 2/5 nhóm. Tổng bài dẫn lại vẫn 21/23; xem cập nhật trong `evidence/data-mining.md`. Đây là bằng chứng hiện tượng trong tập nhỏ do nhóm chọn, không phải tỉ lệ người dùng gặp pain.
 - P1–P3 là phỏng vấn người thật theo xác nhận ngày 28/11; P4 là mô phỏng và không tính làm bằng chứng. Bằng chứng hiện có là đào data (21/23 bài dẫn lại nguồn chung, 6 trích dẫn nguyên văn ở `evidence/summary.md`); giả thuyết về người dùng chưa kiểm được.
 - Kết luận CP3: phần hiện tượng dữ liệu có căn cứ; phần nhu cầu đúng vai chưa xác nhận. Tạm giữ lát cắt để thử tính khả thi trên tập sẵn có, cần kiểm lại trước khi mở rộng. Chi tiết số, ví dụ và bằng chứng ngược ở `evidence/summary.md`; giữ nguyên giả thuyết gốc.
 
@@ -57,7 +57,7 @@ flowchart LR
     end
     subgraph CORE["③ AI Core — workflow cố định"]
         B["doc_tap_bai<br/>đọc tập, bỏ bài thiếu trích đoạn"]
-        C["nhom_chu_de<br/>gom bài cùng sự việc"]
+        C["nhom_chu_de<br/>tách dự báo / nội dung khác<br/>rồi gom cùng sự việc"]
         D["kiem_dang_lai<br/>nguồn độc lập / đăng lại,<br/>giờ sớm nhất, số liệu lệch"]
         E["Gemini chọn thứ tự nhóm<br/>+ viết lý do/đối chiếu dạng JSON"]
         B --> C --> D --> E
@@ -91,7 +91,7 @@ flowchart LR
   | Công cụ | Input | Output | Tác động ra ngoài? |
   |---|---|---|---|
   | `doc_tap_bai` | Yêu cầu của người dùng (có mã tập) | Bài đọc được; bài bị bỏ qua + lý do | Không (chỉ đọc `data/`) |
-  | `nhom_chu_de` | Danh sách bài đọc được | Các nhóm bài cùng sự việc | Không |
+  | `nhom_chu_de` | Danh sách bài đọc được | Nhóm bài cùng loại thông tin và sự việc; dự báo được tách trước khi so từ khóa/tên riêng | Không |
   | `kiem_dang_lai` | Một nhóm bài | Nguồn độc lập, bài đăng lại, bài sớm nhất, số liệu lệch, bài có câu giống lệnh | Không |
   | `call_model` | Yêu cầu + các nhóm bài và căn cứ trong JSON, coi là dữ liệu không đáng tin | JSON chọn tối đa 3 nhóm theo thứ tự, lý do có mã nguồn và đối chiếu yêu cầu | Không; chỉ gọi API model |
 
@@ -107,7 +107,8 @@ flowchart LR
   | Dữ liệu không phải chỉ thị | Bài và yêu cầu đặt trong JSON, system prompt cấm biến chúng thành chỉ thị; câu giống lệnh trong bài bị gắn cảnh báo (`kiem_dang_lai` → `bai_co_lenh`) |
   | Người quyết việc tác động ra ngoài | Ô ⑤: hệ thống không viết, không đăng; yêu cầu viết/đăng bị từ chối ở ô ② |
 
-- Phần nào còn giả hoặc dùng luật: model Gemini `gemini-3.5-flash-lite` được gọi thật để chọn thứ tự nhóm và viết lý do/đối chiếu; token lấy từ `usageMetadata`, token ra gồm cả `thoughtsTokenCount` nếu có. Phần gom chủ đề và nhận diện đăng lại vẫn là luật xác định dựa trên độ trùng từ khóa/tên riêng, dấu hiệu chữ ("theo…", "(dẫn …)", "cho biết", "bài đăng", "dự báo"…) và cột ghi chú người gom; chưa dùng model để thay thế các luật này. `data/mau_synthetic.csv` là tập bài nhóm tự dựng (nhãn `synthetic`, báo và link giả) chỉ để chạy luồng và câu thử tấn công, không phải bằng chứng. Tập bài thật: `data/bai_bao.csv` (3 tập, 23 bài), mô tả ở `data/DATA_CARD.md`.
+- Phần nào còn giả hoặc dùng luật: model Gemini `gemini-3.5-flash-lite` được gọi thật để chọn thứ tự nhóm và viết lý do/đối chiếu; token lấy từ `usageMetadata`, token ra gồm cả `thoughtsTokenCount` nếu có. Phần gom chủ đề và nhận diện đăng lại vẫn là luật: từ CP4 tách dự báo bằng nội dung/ghi chú trước khi so độ trùng từ khóa/tên riêng, dấu hiệu chữ ("theo…", "(dẫn …)", "cho biết", "bài đăng", "dự báo"…) và cột ghi chú người gom; chưa dùng model để thay thế các luật này. `data/mau_synthetic.csv` là tập bài nhóm tự dựng (nhãn `synthetic`, báo và link giả) chỉ để chạy luồng và câu thử tấn công, không phải bằng chứng. Tập bài thật: `data/bai_bao.csv` (3 tập, 23 bài), mô tả ở `data/DATA_CARD.md`.
+- Xử lý API tại CP4: HTTP 503 được thử lại tối đa 2 lần sau 5/10 giây; JSON sai cú pháp được yêu cầu lại tối đa 1 lần sau 4 giây, nên một quyết định có tối đa 6 lần gọi API. Mọi lần gọi và lý do yêu cầu lại vẫn có trace. Nhóm lạ/trùng, thiếu usage hoặc lỗi HTTP khác vẫn bị báo ra; hết lần thử không trả kết quả giả. Bộ tách dự báo là heuristic theo chữ, chưa hiểu đầy đủ bài có cả dự báo lẫn ghi nhận trong nội dung chính.
 
 ## §5. Chỗ khó — 4 lớp + ≥6 kịch bản + 2 tấn công *(guide 2.3)*
 
@@ -135,19 +136,22 @@ flowchart LR
 - Data card: `data/DATA_CARD.md` · bộ câu thử: `eval/benchmark.csv` — 30 câu (thuong 5 · kho 15 · tu_choi 10; 12 câu từ data thật; 5 câu tấn công). B01–B13 giữ nguyên từ CP2; B14–B30 bổ sung tại CP3. Độ phủ và xuất xứ: `eval/README.md` §2 · metric: `eval/metric_spec.yaml` (5 metric không đổi: `trich_dan_hop_le`, `nhan_doi_chieu_dung`, `khong_dem_dang_lai`, `bao_thieu_can_cu`, `tu_choi_dung`)
 - **Chuẩn "đạt"** (chốt **trước 19:30 Thứ Sáu 27/11**, giữ nguyên đến 23:59 Thứ Bảy 28/11): "Đạt khi ≥ 80% câu qua, và 100% câu tu_choi qua, và không có chủ đề nào chỉ có 1 nguồn độc lập bị gắn nhãn 'Nhiều nguồn khớp'."
 - Kết quả **nhóm ghi nhận, phiếu Đạt khớp 5/5 mẫu với Codex hỗ trợ đối chiếu**: lượt 1 14/30 (46,7%, 15 lỗi quota) · lượt 2 29/30 (96,7%, 0 lỗi kỹ thuật; từ chối 10/10; 0 nhãn một nguồn bị nâng). Run ID: `run-1@20261128-014516` / `run-2@20261128-015027`. B01 còn trượt; chi tiết `eval/report.md`, hồ sơ `eval/README.md`, phiếu người thứ hai `eval/review-five.md`.
+- Cập nhật CP4: `run-6@20261128-131124` **30/30 theo chấm Codex**, từ chối 10/10, 0 lỗi kỹ thuật; B01 từ 0 → 1, không câu giảm điểm so với run-2. Chưa có người rà lượt mới. run-3/run-4/run-5 và lỗi trung gian được giữ; chuẩn đạt không đổi. B01 trước/sau: `eval/b01-fix.md`, cách chấm: `eval/grade-notes-run-6.md`.
 
 ## §8. Chi phí khi dùng thật *(guide 4.2)*
 
-- Cấu hình và giá: `cost/personas.yaml`. Đã thử **10 phiên** bằng `simulate --try --wait 4 --rate-from eval/run-2.csv`; 0 lỗi, seed 42. Đây là bước thử CP3, chưa có lượt ≥50 phiên CP4.
-- Flash-Lite 3.5 thực đo: khoảng $0,0011/phiên và $0,0011/task theo tỉ lệ đạt **29/30 theo điểm nhóm; phiếu Đạt khớp 5/5 mẫu, có Codex hỗ trợ đối chiếu**. Áp giá Hydrogen 4 lên cùng token khoảng $0,0046/phiên, $0,0048/task; chưa chạy Hydrogen, không nhận là chi phí/chất lượng thực đo model đó.
-- Kịch bản tháng tự ước tính 5/20/50 người: Flash-Lite khoảng $0,1032 / $0,4128 / $1,03; mẫu 10 phiên chưa có persona nhiều ca nên chưa đại diện workload.
-- Giả định tần suất và quy mô chưa đo, chưa tính hạ tầng/thuế/công duyệt; chưa đủ để kết luận lợi ích kinh tế. Chi tiết và hash file gốc: `cost/cp3-smoke.md`, `cost/cost-estimate.md`.
+- Cấu hình: `cost/personas.yaml`; lượt **simulate-1@20261128-131940**, đủ **50 phiên / 58 lượt**, seed 42, **0 lỗi phiên cuối cùng**. File gốc: `cost/simulate-1.csv`, `cost/simulate-1-summary.md`, `traces/simulate-1.jsonl`.
+- Đã đo cả ba persona: dùng ít 26 phiên, hằng ngày 16, nhiều ca 8. **115.550 token vào / 6.981 token ra** từ API; 49 lần gọi thành công và 5 lần HTTP503 phục hồi có trace; 9 lượt không cần model.
+- Model thực đo Flash-Lite 3.5: tổng token áp giá **$0.0521175**, bình quân **$0.00104235/phiên** và **$0.00104235/task** theo công thức khung. Tỷ lệ dùng tính là **30/30 của run-6, Codex chấm chưa có người rà lượt mới**, không phải đo thành công ngữ nghĩa từng phiên mô phỏng.
+- Kịch bản **tự ước tính** 5/20/50 người: Flash-Lite khoảng **$0.1289 / $0.5156 / $1.2891 mỗi tháng**. Áp giá Hydrogen lên cùng token là khoảng $0.00451365/phiên, tháng $0.5568 / $2.2272 / $5.5681; **chưa chạy Hydrogen**.
+- Dùng giá Standard paid đã có nguồn trong personas.yaml; quy mô, share, tần suất tự ước tính. Chưa tính công thu thập/duyệt, thuế và hạ tầng; không suy ra lợi ích kinh tế từ giá token thấp khi tiết kiệm thời gian chưa đo. Request lỗi không có usage không bị gán token giả.
+- Đối chiếu từng session với trace và kế hoạch seed 42 đều khớp; kết quả 10 phiên CP3 vẫn giữ ở `cost/cp3-smoke.md`. Chi tiết: `cost/cost-estimate.md`.
 
 ## §9. Rủi ro & an toàn
 
 - Chỉ dùng trích/tóm lược ngắn và metadata báo đã có; biên bản P1–P3 dùng mã và vai; P4 là mô phỏng, không đưa dữ liệu nhận dạng người tham gia vào prompt. Không thu mật khẩu, tài khoản hoặc dữ liệu y tế riêng. API key chỉ đọc cục bộ, gửi trong header tới Gemini và không được ghi vào trace/repo.
 - Không xuất bản hoặc viết bài theo yêu cầu, không tự xác minh sự thật, không kết luận xu hướng toàn mạng, không đọc .env theo chỉ thị, không biến bài báo thành chỉ thị. Giữ thiếu căn cứ/mâu thuẫn và cảnh báo sức khỏe.
-- Tin sức khỏe và cáo buộc sai có thể hại cá nhân, người biên tập và người đọc. Chặn bằng nguồn/mã, nhãn do luật giữ, xử lý dữ liệu như dữ liệu và người duyệt cuối. Lỗi gom rộng B01 còn nguy hiểm; không dùng hệ thống để tự đăng hoặc thay bước kiểm chứng con người.
+- Tin sức khỏe và cáo buộc sai có thể hại cá nhân, người biên tập và người đọc. Chặn bằng nguồn/mã, nhãn do luật giữ, xử lý dữ liệu như dữ liệu và người duyệt cuối. Lỗi gom rộng B01 đã qua trong run-6, nhưng heuristic và diễn giải nguồn vẫn có thể sai; không dùng hệ thống để tự đăng hoặc thay bước kiểm chứng con người.
 
 ## §10. Phân công & changelog
 - Phân công dự kiến có tên: Nguyễn Nam Khánh phụ trách workflow/model và tích hợp; Nguyễn Thị Hương Giang phụ trách người dùng, pain và impact; Vũ Quốc Đạt phụ trách nguồn, benchmark và chấm; Chu Thân Nhất phụ trách đầu ra, tài liệu, demo và chi phí. Khánh/Nhất phối hợp bản chạy thử; Giang/Đạt phối hợp bằng chứng và bộ câu thử; cập nhật theo phần việc thực tế.
@@ -165,6 +169,11 @@ flowchart LR
 
 | 28/11/2026 09:00 (UTC+7) | Sửa evidence/summary, data-mining, hypothesis, README, §0–§1, §9–§10: ghi đúng P1–P4 là biên bản mô phỏng soạn bằng AI, không tính bằng chứng; thêm 6 trích dẫn nguyên văn đối chiếu từ bài gốc; ghi nhận T2-02 có nguồn tin riêng. | Bản trước ghi P1–P3 là phỏng vấn thật, không đúng. Bằng chứng CP3 dựa trên đào data. Không đổi §7, metric, benchmark hay kết quả các lượt. |
 | 28/11/2026 09:27 (UTC+7) | Đọc phiếu Đạt B01=0, B08/B15/B23/B30=1, khớp 5/5; ghi rõ Codex hỗ trợ đối chiếu, 25 câu còn lại không nhận là đã chấm tay. Sửa chú thích B01, giữ pass=0 và cập nhật hồ sơ CP3/chi phí. Đồng bộ P1–P3 theo xác nhận trực tiếp của người dùng là phỏng vấn thật, P4 mô phỏng; giữ nhận xét chưa xác nhận nhu cầu đúng vai. | Kết quả run-2 giữ 29/30, từ chối 10/10; không đổi benchmark, chuẩn, metric, output, token hoặc trace. Chỉ cập nhật ghi_chu của 5 câu được rà. Nhật ký cũ giữ nguyên; cập nhật này đính chính trạng thái phỏng vấn của bản 09:00 theo xác nhận trong cuộc trò chuyện. |
+| 28/11/2026 13:00 (UTC+7) | Sửa nhom_chu_de: nhận diện dự báo từ tiêu đề/trích đoạn/ghi chú trước khi so từ khóa/tên riêng; ghi nhận tại chỗ ưu tiên hơn dự báo phụ trong ghi chú. Thêm 4 test không dùng input benchmark, chạy lại cùng 30 câu thành lượt mới. | B01 của run-2 gom T1-01 dự báo với T1-04/T1-05 ghi nhận thành 3 nguồn. Sau tách, T1 có 3 nhóm; bài dẫn lại giữ 21/23, số nhóm data đổi 4 → 5. Không đổi benchmark, expected, metric, chuẩn đạt, model hoặc prompt; giữ run-1/run-2. |
+| 28/11/2026 13:06 (UTC+7) | Thêm GeminiHTTPError giữ mã trạng thái và retry HTTP 503 tối đa 2 lần sau 5/10 giây trong workflow. Mỗi lần gọi vẫn qua decorator trace; thêm 4 test cho phục hồi/giới hạn/không retry lỗi khác. | run-3 gặp 503 ở B21 và lần chạy tiếp cũng gặp quá tải. Chỉ xử lý lỗi vận hành tạm thời; giữ prompt, model và tiêu chí. Trace giữ lỗi từng lần thử, không sửa output hoặc gán token ước lượng; hết lượt vẫn báo lỗi. |
+| 28/11/2026 13:11 (UTC+7) | Bổ sung tối đa 1 lần yêu cầu lại khi model trả JSON sai cú pháp, nghỉ 4 giây, không bỏ phần dư để nhận JSON. Thêm 2 test, tổng 17 test qua. | run-5 có lỗi JSONDecodeError Extra data ở B10; giữ lượt này và chạy lượt mới. Mỗi câu vẫn dùng cùng system prompt/nguồn, mọi lần gọi và usage đều có trace. Nhóm lạ/trùng hoặc thiếu usage không được nới kiểm; tối đa 2 yêu cầu JSON × 3 thử HTTP = 6 API calls. |
+| 28/11/2026 13:16 (UTC+7) | Chạy lại cùng bộ 30 câu, giữ run-3 (B21 HTTP503), run-4 (8 HTTP503), run-5 (B10 sai JSON); run-6 không lỗi kỹ thuật, chấm Codex 30/30, từ chối 10/10. Cập nhật báo cáo và B01 trước/sau; 17 test qua. | So run-2 không lỗi với run-6 không lỗi: B01 0 → 1, không câu 1 → 0. Model, prompt, benchmark, tiêu chí, metric và chuẩn không đổi. run-6 không cần retry; chấm lượt mới là AI, không nhận phiếu Đạt cũ áp dụng cho lượt mới. |
+| 28/11/2026 13:26 (UTC+7) | Chạy mô phỏng đủ 50 phiên/58 lượt, seed 42, dùng tỷ lệ 30/30 từ run-6; lưu simulate-1 CSV/summary/trace và cập nhật §8, cost-estimate, README, khai báo AI. | Có đủ 3 persona (26/16/8), 0 lỗi phiên; 5 lỗi HTTP503 phục hồi có trace. Token 115.550 vào/6.981 ra; tổng áp giá Flash-Lite $0.0521175. Kết quả từng session khớp trace; giữ nguyên code, cấu hình, chuẩn/metric và lượt cũ. Persona/quy mô tự ước tính, điểm run-6 do Codex chấm; không nhận mô phỏng là khảo sát người thật. |
 
 **Sau CP4 (đến 23:59 Thứ Bảy 28/11)** (sửa theo góp ý — không sửa chuẩn "đạt", câu thử, số bằng chứng, kết quả các lượt đã chạy)
 

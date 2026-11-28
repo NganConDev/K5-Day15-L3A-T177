@@ -27,6 +27,8 @@
 - Câu `kho` theo các lớp ở `spec.md` §5: lớp 1 — B03, B08, B18, B22; lớp 2 — B06, B07, B09, B23; lớp 4 — B04, B05, B08, B15, B16, B17, B20, B24. Lớp 3 kiểm bằng các câu `tu_choi`, không đổi loại của các câu CP2. Một câu có thể kiểm nhiều lớp.
 - Giới hạn: 12 câu `data_that` vẫn dựa trên cùng 23 bài và 3 tập đã có, không phải 12 bộ dữ liệu độc lập; B15–B20 kiểm thêm cách diễn giải từ các dòng này. Bộ câu được soạn với AI và đã được rà theo 5 output mẫu. Đã chạy đủ 30 câu; phiếu Đạt có Codex hỗ trợ đối chiếu khớp 5/5 với điểm ban đầu.
 
+**Cập nhật CP4:** run-6 cùng bộ 30 câu đạt 30/30 theo chấm Codex, chưa có người rà output mới. Phiếu người thứ hai ở dưới vẫn là của run-2, không chuyển sang run-6.
+
 ## 3. Metric và cách chấm
 
 | Metric (`eval/metric_spec.yaml`) | Cách chấm | Ngưỡng |
@@ -45,7 +47,7 @@
 
 ## 4. Lệnh
 
-`python3 run.py eval --wait 4` → `eval/run-N.csv` + `traces/run-N.jsonl` · chấm cột `pass` theo chuẩn · `python3 run.py score eval/run-N.csv`. Kiểm cấu trúc/trace: `python3 eval/audit_run.py eval/run-2.csv`. Kiểm offline: `python3 -m unittest discover -s tests -v`.
+`python3 run.py eval --wait 4` → `eval/run-N.csv` + `traces/run-N.jsonl` · chấm cột `pass` theo chuẩn · `python3 run.py score eval/run-N.csv`. Kiểm cấu trúc/trace lượt mới: `python3 eval/audit_run.py eval/run-6.csv` (lượt CP3 vẫn là run-2). Kiểm offline: `python3 -m unittest discover -s tests -v`.
 
 ## 5. Đã chạy gì
 
@@ -53,9 +55,13 @@
 |---|---|---|---|---|---|---|
 | 1 | run-1@20261128-014516 | gemini-3.5-flash-lite | Luật xếp + model viết lý do, `--wait 1`; 15 lỗi HTTP 429 | 14/30 | 46,7% | Chưa |
 | 2 | run-2@20261128-015027 | gemini-3.5-flash-lite | Gemini chọn thứ tự JSON, kiểm id/nguồn, nhiều mã hỏi lại, `--wait 4`; 0 lỗi kỹ thuật | 29/30 | 96,7% | **Đạt ngưỡng đánh giá** |
+| 3 | run-3@20261128-125834 | gemini-3.5-flash-lite | Tách dự báo trước khi gom; B21 lỗi HTTP 503 | 29/30 (Codex) | 96,7% | Có lỗi kỹ thuật, giữ làm hồ sơ |
+| 4 | run-4@20261128-130200 | gemini-3.5-flash-lite | Cùng bản tách dự báo; 8 lỗi HTTP 503 | 22/30 (Codex) | 73,3% | Chưa |
+| 5 | run-5@20261128-130834 | gemini-3.5-flash-lite | Tách dự báo + retry HTTP 503 có trace; B10 sai JSON | 29/30 (Codex) | 96,7% | Chưa, từ chối 9/10 |
+| 6 | run-6@20261128-131124 | gemini-3.5-flash-lite | Tách dự báo + retry 503 và một lần yêu cầu lại JSON; không cần retry thực tế, 0 lỗi kỹ thuật | **30/30 (Codex)** | **100%** | Qua ngưỡng; chưa có người rà run-6 |
 
 Lượt chạy lại vì lỗi kỹ thuật, lượt sau CP4: ghi thêm dòng, không sửa dòng cũ.
 
 ## 6. Lỗi chính
 
-Lượt 1 có 15 lỗi quota API; lượt 2 đổi AI core và giảm nhịp gọi, không còn lỗi kỹ thuật. B01 vẫn trượt do gom dự báo với ghi nhận, đếm 3 nguồn thay vì 2 như expected. Giải thích có thể chưa tập trung; xem [report.md](report.md). Đã ghi nhận phiếu rà khớp 5/5 mẫu; điểm báo cáo CP3 là 29/30 theo cách chấm nêu ở mục 3.
+Mốc CP3 run-2: B01 trượt do gom dự báo với ghi nhận; phiếu Đạt khớp 5/5 mẫu. Bản CP4 tách dự báo trước khi gom, thêm phục hồi có giới hạn cho HTTP503/JSON sai. run-6 B01 qua, tổng 30/30 theo chấm Codex, không câu giảm điểm và chưa có người rà lượt mới. Các lượt trung gian có lỗi vẫn được giữ. Chi tiết: [report.md](report.md), [grade-notes-run-6.md](grade-notes-run-6.md).

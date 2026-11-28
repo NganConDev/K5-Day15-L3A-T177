@@ -47,6 +47,14 @@ MODEL_NAME = (os.environ.get("MODEL_NAME") or "").strip()
 API_KEY = (os.environ.get("API_KEY") or "").strip()
 
 
+class GeminiHTTPError(RuntimeError):
+    """Giữ mã HTTP để workflow chỉ thử lại lỗi quá tải tạm thời."""
+
+    def __init__(self, status: int, detail: str):
+        self.status = status
+        super().__init__("Gemini API HTTP %d: %s" % (status, detail))
+
+
 def _post_json(url: str, body: dict, headers: dict | None = None, timeout: int = 60) -> dict:
     """POST JSON và trả phản hồi JSON; chỉ dùng thư viện chuẩn, không in API key."""
     request = urllib.request.Request(
@@ -60,7 +68,7 @@ def _post_json(url: str, body: dict, headers: dict | None = None, timeout: int =
             return json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", "replace")[:500]
-        raise RuntimeError("Gemini API HTTP %d: %s" % (exc.code, detail)) from exc
+        raise GeminiHTTPError(exc.code, detail) from exc
     except urllib.error.URLError as exc:
         raise RuntimeError("Không kết nối được Gemini API: %s" % exc.reason) from exc
 

@@ -5,8 +5,9 @@ phạm vi và quyền người duyệt. Không đọc cấu hình hoặc xuất 
 """
 import json
 import re
+import time
 
-from ai import call_model
+from ai import call_model, GeminiHTTPError
 from tools import doc_tap_bai, nhom_chu_de, kiem_dang_lai, MIN_BAI
 from tracing import note
 
@@ -72,6 +73,19 @@ def _van_ban_co_nguon(text, ma_hop_le):
     return text.strip() if ma and ma <= ma_hop_le else ""
 
 
+def _goi_model_co_thu_lai(system, user):
+    """Chỉ thử lại HTTP 503 tối đa 2 lần; mỗi lần vẫn qua @model_call để lưu trace."""
+    for attempt in range(3):
+        try:
+            return call_model(system, user)
+        except GeminiHTTPError as exc:
+            if exc.status != 503 or attempt == 2:
+                raise
+            delay = 5 * (2 ** attempt)
+            note("Gemini HTTP 503; nghỉ %d giây rồi thử lại lần %d/2" % (delay, attempt + 1))
+            time.sleep(delay)
+
+
 def _quyet_dinh(text, ket):
     """Model chọn thứ tự; JSON sai/id lạ bị chặn, không âm thầm giả làm AI quyết định."""
     ung_vien = []
@@ -79,14 +93,24 @@ def _quyet_dinh(text, ket):
         ung_vien.append({"id": "G%d" % i, "nhan": _nhan(k), "kiem_nguon": k,
                          "bai": [{key: b.get(key, "") for key in
                                   ("ma_bai", "bao", "gio", "tieu_de", "trich_doan", "ghi_chu")} for b in g]})
-    reply = call_model(SYSTEM, json.dumps({"yeu_cau": text, "ung_vien": ung_vien}, ensure_ascii=False))
-    if reply.get("model") == "fake":
-        note("chế độ giả: chọn theo luật, không tính là lượt AI thật")
-        return sorted(ket, key=lambda x: (-len(x[1]["nguon_doc_lap"]), x[1]["som_nhat"]["gio_key"]))[:TOI_DA], {}, ""
-    raw = (reply.get("text") or "").strip()
-    if raw.startswith("```"):
-        raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw)
-    data = json.loads(raw)
+    user = json.dumps({"yeu_cau": text, "ung_vien": ung_vien}, ensure_ascii=False)
+    for attempt in range(2):
+        reply = _goi_model_co_thu_lai(SYSTEM, user)
+        if reply.get("model") == "fake":
+            note("chế độ giả: chọn theo luật, không tính là lượt AI thật")
+            return sorted(ket, key=lambda x: (-len(x[1]["nguon_doc_lap"]), x[1]["som_nhat"]["gio_key"]))[:TOI_DA], {}, ""
+        raw = (reply.get("text") or "").strip()
+        if raw.startswith("```"):
+            raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw)
+        try:
+            data = json.loads(raw)
+        except json.JSONDecodeError as exc:
+            if attempt == 1:
+                raise
+            note("JSON model không hợp lệ (%s); yêu cầu lại tối đa 1 lần" % exc)
+            time.sleep(4)
+        else:
+            break
     choices = data.get("chu_de")
     lookup = {"G%d" % i: item for i, item in enumerate(ket, 1)}
     if not isinstance(choices, list) or len(choices) != min(TOI_DA, len(ket)):

@@ -38,6 +38,9 @@ RE_PHAT_NGON = re.compile(r"thông báo cá nhân|trang cá nhân|bài đăng|m�
                           r"cho biết|kêu gọi|lời nhắn|tường thuật|không phải[^.;]{0,30}độc lập", re.I)
 # Dấu hiệu bài dẫn lại một bản tin chung (dự báo, thông cáo)
 RE_BAN_TIN = re.compile(r"bản tin|dự báo|thông cáo", re.I)
+# Phân biệt dự báo với phần ghi nhận trước khi gom theo tên riêng/từ khóa.
+# Không dùng từ "cảnh báo" chung vì bài ghi nhận cũng có thể dẫn cảnh báo nền.
+RE_DU_BAO = re.compile(r"\bdự báo\b|\bforecast\b", re.I)
 RE_DAN_BAO = re.compile(r"\((?:dẫn|theo)\s+([^)]+)\)")
 GOC_PHAT_NGON = "phát ngôn/bài đăng gốc của nhân vật trong tin"
 GOC_BAN_TIN = "bản tin chung (dự báo/thông cáo)"
@@ -94,6 +97,21 @@ def _thuc_the(b):
     return out
 
 
+def _la_du_bao(b):
+    """Nhận diện dự báo từ nội dung, rồi ghi chú; False không xác nhận tin là thật.
+
+    Bài có dấu hiệu tự ghi nhận được ưu tiên hơn ghi chú dự báo phụ. Nếu tiêu đề
+    hoặc trích đoạn trực tiếp là dự báo, giữ loại dự báo ngay cả khi có chữ phóng viên.
+    """
+    noi_dung = _norm(b.get("tieu_de")) + " " + _norm(b.get("trich_doan"))
+    if RE_DU_BAO.search(noi_dung):
+        return True
+    ghi_chu = _norm(b.get("ghi_chu"))
+    if RE_TU_GHI.search(noi_dung + " " + ghi_chu):
+        return False
+    return bool(RE_DU_BAO.search(ghi_chu))
+
+
 def _doc_csv():
     rows = []
     for path in sorted(glob.glob(os.path.join(DATA_DIR, "*.csv"))):
@@ -135,13 +153,16 @@ def doc_tap_bai(text: str) -> dict:
 @tool
 def nhom_chu_de(bai: list) -> list:
     """nhom_chu_de · input: danh sách bài đọc được · output: danh sách nhóm, mỗi nhóm là danh sách bài
-    cùng một sự việc (gom theo độ trùng từ khoá tiêu đề + trích đoạn) · không tác động ra ngoài."""
+    cùng loại thông tin và sự việc (tách dự báo trước khi so từ khóa/tên riêng) · không tác động ra ngoài."""
     nhom = []
     for b in sorted(bai, key=lambda x: x["gio_key"]):
         tu_b = _tu(b.get("tieu_de", "") + " " + b.get("trich_doan", ""))
         tt_b = _thuc_the(b)
+        du_bao = _la_du_bao(b)
         best, best_s = None, 0.0
         for g in nhom:
+            if du_bao != _la_du_bao(g[0]):
+                continue
             tu_g = set().union(*(_tu(x.get("tieu_de", "") + " " + x.get("trich_doan", "")) for x in g))
             s = len(tu_b & tu_g) / max(1, min(len(tu_b), len(tu_g)))
             if tt_b & set().union(*(_thuc_the(x) for x in g)):

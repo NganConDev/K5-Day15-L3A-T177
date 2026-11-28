@@ -18,6 +18,8 @@ Không commit `.env`. Code gửi key bằng header, đọc token vào từ `prom
 
 Thử `python3 run.py eval --try 1`; sau đó `python3 run.py eval --wait 4`. Nhịp này đã chạy được với giới hạn 15 request/phút quan sát trong lượt 1; quota có thể khác theo tài khoản. Token được định nghĩa tại [API reference](https://ai.google.dev/api/generate-content#UsageMetadata). Phần hướng dẫn chung cho các provider bên dưới là tài liệu khung.
 
+Khi Gemini trả HTTP 503 (quá tải), workflow thử lại tối đa 2 lần sau 5 và 10 giây. Mỗi lần đi qua `@model_call`, nên trace vẫn có sự kiện lỗi lẫn lần gọi phục hồi; token chỉ lấy từ phản hồi có usage. Nếu phần trả về sai cú pháp JSON, workflow ghi lý do rồi yêu cầu lại tối đa 1 lần sau 4 giây; không bỏ qua phần dư để nhận một JSON chưa hợp lệ. Tối đa 2 lần yêu cầu JSON × 3 lần thử HTTP = 6 lần gọi API cho một quyết định. Các lỗi HTTP khác, thiếu usage hoặc JSON chọn nhóm lạ/trùng vẫn báo lỗi ngay; không tự đổi model hay bịa output. Hết số lần thử mà chưa được thì câu đó vẫn có `error` và cần giữ lại trong lượt chạy.
+
 Ba ví dụ dưới đây (OpenAI, Claude, Ollama) **đã chạy với key thật ngày 25/11/2026**: chép vào là chạy.
 
 ## 1. Điền `.env`
