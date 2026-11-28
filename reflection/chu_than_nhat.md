@@ -1,0 +1,5 @@
+# Reflection — Chu Thân Nhất
+
+1. **Vai trò + phần mình làm:** Tôi phụ trách thiết kế đầu ra, tài liệu, demo và mô phỏng chi phí. Tôi cập nhật hồ sơ chi phí CP3/CP4 và chạy mô phỏng 50 phiên; xem `cost/cost-estimate.md`, `cost/simulate-1.csv`, `README.md` và `docs/ai-usage.md`. Video demo dự phòng: [mở trên Google Drive](https://drive.google.com/file/d/1LmFZD8XRPn5vlYe5EDBDdsq5QiVgXNHs/view?usp=sharing).
+2. **AI hỗ trợ thế nào:** Tôi dùng Codex để hỗ trợ tổng hợp tài liệu, đối chiếu token giữa CSV và trace, tính chi phí theo giá công bố và soạn phần mô tả. Tôi cần kiểm tra lại nguồn giá, công thức, số liệu đầu vào và ghi rõ persona/quy mô người dùng là tự ước tính; điểm run-6 do Codex chấm, chưa được thành viên rà độc lập.
+3. **Một câu thử trượt và điều học được:** B01 trượt ở run-2 vì bộ gom nhập dự báo mưa với ghi nhận mưa thực tế, dẫn đến kết luận về số nguồn chưa đúng. Sau khi tách dự báo trước khi gom, B01 đạt ở run-6; tôi rút ra rằng đầu ra cần phân biệt rõ điều đã xảy ra với điều mới được dự báo, và kết quả trên bộ thử vẫn cần người trong nhóm rà lại.
